@@ -74,4 +74,25 @@ theorem igualdade_simetrica (e : IgualdadePeranteALei)
     {p q : Pessoa} (h : e.iguais p q) : e.iguais q p :=
   e.simetrica h
 
+
+/-- Art. 5º, I: "homens e mulheres são iguais em direitos e
+    obrigações, nos termos desta Constituição". A igualdade é
+    entre os dois grupos nomeados, e o conteúdo (quais direitos,
+    quais obrigações) vem dos demais dispositivos — por isso o
+    parâmetro, não uma lista inventada aqui. -/
+inductive GrupoIncisoI where
+  | homens
+  | mulheres
+deriving DecidableEq, Repr
+
+def MesmosDireitosEObrigacoes
+    (direitos : GrupoIncisoI → Prop) : Prop :=
+  direitos .homens ↔ direitos .mulheres
+
+theorem igualdade_incisoI_simetrica
+    {direitos : GrupoIncisoI → Prop}
+    (h : MesmosDireitosEObrigacoes direitos) :
+    direitos .mulheres ↔ direitos .homens :=
+  h.symm
+
 end Constituicao.Titulo2
