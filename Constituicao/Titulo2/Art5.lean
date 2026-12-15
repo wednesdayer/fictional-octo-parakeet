@@ -109,4 +109,24 @@ theorem sem_lei_ninguem_obrigado
     (semLei : ¬ temLei) : ¬ obrigado :=
   fun ho => semLei (h ho)
 
+
+/-- Art. 5º, III: "ninguém será submetido a tortura nem a
+    tratamento desumano ou degradante". Três condutas vedadas,
+    sem exceção escrita no inciso — a lista é o rol do texto, e
+    a vedação não carrega condição. -/
+inductive TratamentoVedado where
+  | tortura
+  | desumano
+  | degradante
+deriving DecidableEq, Repr
+
+def tratamentosVedados : List TratamentoVedado :=
+  [.tortura, .desumano, .degradante]
+
+theorem tres_tratamentos_vedados :
+    tratamentosVedados.length = 3 := rfl
+
+theorem tratamentos_vedados_sem_repeticao :
+    tratamentosVedados.Nodup := by decide
+
 end Constituicao.Titulo2
