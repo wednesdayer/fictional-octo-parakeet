@@ -249,4 +249,28 @@ theorem sem_escusa_sem_excecao
     ¬ ExcecaoIncisoVIII invocouEscusa recusouAlternativa :=
   fun he => h he.1
 
+
+/-- Art. 5º, IX: "é livre a expressão da atividade intelectual,
+    artística, científica e de comunicação, independentemente de
+    censura ou licença". Quatro atividades; a liberdade não
+    depende de autorização prévia — censura e licença não são
+    condições, são exatamente o que o inciso dispensa. -/
+inductive AtividadeDeExpressao where
+  | intelectual
+  | artistica
+  | cientifica
+  | comunicacao
+deriving DecidableEq, Repr
+
+def atividadesDeExpressao : List AtividadeDeExpressao :=
+  [.intelectual, .artistica, .cientifica, .comunicacao]
+
+theorem quatro_atividades :
+    atividadesDeExpressao.length = 4 := rfl
+
+theorem expressao_sem_licenca
+    (livre : AtividadeDeExpressao → Prop)
+    (h : ∀ a, livre a) (a : AtividadeDeExpressao) : livre a :=
+  h a
+
 end Constituicao.Titulo2
