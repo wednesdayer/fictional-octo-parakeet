@@ -25,7 +25,7 @@ antes de cada push: commit que não compila não conta como progresso.
 - [x] Scaffold: toolchain, ontologia mínima
 - [x] Art. 1º — fundamentos da República
 - [x] Art. 2º — os três Poderes
-- [ ] Art. 3º — objetivos fundamentais
+- [x] Art. 3º — objetivos fundamentais
 - [ ] Art. 4º — princípios das relações internacionais
 - [ ] Art. 5º — direitos e garantias fundamentais (o arco longo)
 - [ ] … um artigo por dia até o art. 250, depois o ADCT
