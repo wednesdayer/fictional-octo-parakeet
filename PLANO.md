@@ -1,14 +1,12 @@
 # Constituição em Lean — plano
 
-Repo: `wednesdayer/fictional-octo-parakeet` (público — é o ponto).
-Motivação imediata: commit diário público pro Brasil dos Devs.
-Motivação real: a Constituição como artefato formal verificável.
+Motivação: a Constituição como artefato formal verificável.
 O `AOAP.md` fica: é o manifesto. Isto aqui é a prova de conceito dele —
 o artefato (a norma) como fonte da verdade, o resto como consequência.
 
 ## A ideia em uma frase
 
-Formalizar a CF/1988 em Lean 4, um dispositivo por dia, em duas camadas:
+Formalizar a CF/1988 em Lean 4, dispositivo a dispositivo, em duas camadas:
 cobertura total rasa (gerada do texto oficial) + formalização semântica
 profunda e seletiva (escrita à mão, com teoremas).
 
@@ -33,8 +31,7 @@ título → capítulo → seção → artigo → parágrafo → inciso → alín
 com texto e notas de emenda. Desse JSON, gera-se um `.lean` por artigo
 com o texto original em docstring e metadados como definição.
 
-Isso garante: nenhum artigo esquecido, texto fiel à fonte, e a unidade
-diária natural — **um artigo por commit**.
+Isso garante: nenhum artigo esquecido e texto fiel à fonte.
 
 ### Camada 2 — semântica (à mão)
 
@@ -94,20 +91,19 @@ fictional-octo-parakeet/
 │   │   ├── Art3.lean        # objetivos
 │   │   └── Art4.lean        # princípios internacionais
 │   ├── Titulo2/
-│   │   └── Art5.lean        # o monstro: 78 incisos, um por dia se precisar
+│   │   └── Art5.lean        # o monstro: 78 incisos
 │   └── ...
-└── .github/workflows/lean.yml   # lake build a cada push
 ```
 
 Decisões técnicas:
 
-- **Lean 4 puro, sem Mathlib no começo.** Mathlib é pesado, CI lento, e
+- **Lean 4 puro, sem Mathlib no começo.** Mathlib é pesado, o build fica lento, e a
   lógica deôntica básica não precisa dele. Se um teorema pedir, importa depois.
 - **Identificadores em português sem acento** (`Constituicao`, `Vedacao`):
   Lean aceita unicode, mas digitar `§` e `ç` todo dia cansa. Texto original
   nas docstrings, com acento e tudo.
-- **CI desde o dia 1**: commit que não compila não conta como progresso
-  (conta ponto, mas a gente tem dignidade — art. 1º, III).
+- **Build verde antes de cada push**: `lake build` local é o juiz.
+  Commit que não compila não entra.
 
 ## Exemplo do estilo (Art. 1º)
 
@@ -132,27 +128,26 @@ theorem cinco_fundamentos : fundamentos.length = 5 := rfl
 end Constituicao.Titulo1
 ```
 
-Pequeno, compila, diz algo verdadeiro. É esse o tamanho do commit diário.
+Pequeno, compila, diz algo verdadeiro. É esse o tamanho de cada passo.
 
-## Ritmo diário (o jogo)
+## Ritmo de trabalho
 
-- Unidade: 1 artigo da camada 1 **ou** 1 inciso/teorema da camada 2.
-- Fila ordenada no README com checkbox: Título I (4 dias) → Art. 5º
+- Unidade de trabalho: um artigo da camada 1 **ou** um inciso/teorema
+  da camada 2, em passos pequenos e verificáveis.
+- Fila ordenada no README com checkbox: Título I → Art. 5º
   (caput + incisos em lotes) → resto na ordem do texto.
-- A 1 artigo/dia: corpo da Constituição em ~250 dias. Com incisos do
-  Art. 5º separados, passa de um ano. **Isso não é defeito, é o streak.**
-- O diff do dia é preparado antes (arquivo pronto, compilando no CI);
-  o commit sai na branch default do repo público pra contar no mapa.
+- O corpo da Constituição tem 250 artigos; com os incisos do Art. 5º
+  tratados separadamente, é um projeto de fôlego longo. O ritmo é
+  incremental de propósito: cada passo compila e diz algo verdadeiro.
 
 ## Fases
 
-1. **Scaffold** (dia 1): `lean-toolchain`, `lakefile.toml`, CI,
+1. **Scaffold**: `lean-toolchain`, `lakefile.toml`,
    `Constituicao/Basic.lean` com a ontologia mínima, README com a fila.
-2. **Título I** (dias 2–5): arts. 1º–4º na camada 2 direto. São curtos
+2. **Título I**: arts. 1º–4º na camada 2 direto. São curtos
    e fundacionais — definem o vocabulário de tudo o resto.
-3. **Parser + corpus** (um fim de semana): camada 1 gerada pros 250
-   artigos de uma vez? Não — gerada, mas **commitada um artigo por dia**.
-   O trabalho é do script; o streak é teu.
+3. **Parser + corpus**: camada 1 gerada a partir do texto oficial,
+   incorporada artigo a artigo conforme a fila avança.
 4. **Art. 5º** (o arco longo): caput semântico primeiro, incisos depois.
 5. **Cláusulas pétreas** (quando houver vocabulário): o teorema do repo.
 6. **ADCT**: por último. Dispositivo transitório que já expirou vira
@@ -163,7 +158,5 @@ Pequeno, compila, diz algo verdadeiro. É esse o tamanho do commit diário.
 - Formalizar direito não é interpretar direito. O repo modela uma
   leitura; divergência jurisprudencial vira issue, não erro de compilação.
 - A camada 1 sozinha é só um espelho do texto. O valor está na camada 2
-  e nos teoremas. Se o streak virar só espelho, o projeto apodrece —
-  alternar: dia de cobertura, dia de semântica, quando der.
-- Toolchain local é opcional no começo: o CI do GitHub é o juiz.
-  CI basta pra começar.
+  e nos teoremas. Se o trabalho virar só espelho, o projeto apodrece —
+  alternar cobertura e semântica conforme a fila pede.
