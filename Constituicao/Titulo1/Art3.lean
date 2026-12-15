@@ -37,5 +37,25 @@ theorem quatro_objetivos : objetivos.length = 4 := rfl
 
 theorem objetivos_sem_repeticao : objetivos.Nodup := by decide
 
+/-- Art. 3º, IV: os fundamentos de discriminação nomeados — e a
+    cláusula aberta. `quaisquerOutrasFormas` não é um sexto item
+    disfarçado: é o texto admitindo que a lista não fecha. Modelar
+    sem esse construtor fingiria uma precisão que o artigo recusa. -/
+inductive FundamentoDeDiscriminacao where
+  | origem
+  | raca
+  | sexo
+  | cor
+  | idade
+  | quaisquerOutrasFormas
+deriving DecidableEq, Repr
+
+def fundamentosDeDiscriminacao : List FundamentoDeDiscriminacao :=
+  [.origem, .raca, .sexo, .cor, .idade, .quaisquerOutrasFormas]
+
+/-- Cinco nomeados, mais a abertura. O teorema conta o que o texto
+    nomeia; o que a abertura cobre é decisão de quem aplica. -/
+theorem cinco_nomeados_e_a_abertura :
+    fundamentosDeDiscriminacao.length = 6 := rfl
 
 end Constituicao.Titulo1
