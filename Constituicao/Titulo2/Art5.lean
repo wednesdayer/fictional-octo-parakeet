@@ -174,4 +174,30 @@ structure DireitoDeResposta where
     ∀ agravo resposta, proporcional agravo resposta →
       proporcional agravo resposta
 
+
+/-- Art. 5º, VI: "é inviolável a liberdade de consciência e de
+    crença, sendo assegurado o livre exercício dos cultos
+    religiosos e garantida, na forma da lei, a proteção aos
+    locais de culto e a suas liturgias". Quatro objetos, dois
+    regimes: inviolabilidade direta para consciência e crença;
+    proteção "na forma da lei" para locais e liturgias. -/
+inductive ObjetoIncisoVI where
+  | consciencia
+  | crenca
+  | cultoReligioso
+  | locaisDeCultoELiturgias
+deriving DecidableEq, Repr
+
+def objetosIncisoVI : List ObjetoIncisoVI :=
+  [.consciencia, .crenca, .cultoReligioso, .locaisDeCultoELiturgias]
+
+theorem quatro_objetos_incisoVI :
+    objetosIncisoVI.length = 4 := rfl
+
+/-- A proteção aos locais de culto depende da forma da lei; a
+    inviolabilidade da consciência, não. O parâmetro marca onde
+    o texto condiciona e onde não condiciona. -/
+def ProtecaoNaFormaDaLei (formaDaLei : Prop) : Prop :=
+  formaDaLei
+
 end Constituicao.Titulo2
