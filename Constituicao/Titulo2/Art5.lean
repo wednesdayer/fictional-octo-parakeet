@@ -219,4 +219,34 @@ def AssistenciaReligiosaAssegurada
     (nosTermosDaLei : Prop) : Prop :=
   nosTermosDaLei
 
+
+/-- Art. 5º, VIII: "ninguém será privado de direitos por motivo
+    de crença religiosa ou de convicção filosófica ou política,
+    salvo se as invocar para eximir-se de obrigação legal a todos
+    imposta e recusar-se a cumprir prestação alternativa, fixada
+    em lei". A exceção exige as duas coisas juntas: invocar a
+    escusa E recusar a prestação alternativa. Uma só não basta —
+    é o conteúdo lógico do "e" do texto. -/
+inductive MotivoIncisoVIII where
+  | crencaReligiosa
+  | conviccaoFilosofica
+  | conviccaoPolitica
+deriving DecidableEq, Repr
+
+def ExcecaoIncisoVIII
+    (invocouEscusa recusouAlternativa : Prop) : Prop :=
+  invocouEscusa ∧ recusouAlternativa
+
+theorem sem_recusa_sem_excecao
+    {invocouEscusa recusouAlternativa : Prop}
+    (h : ¬ recusouAlternativa) :
+    ¬ ExcecaoIncisoVIII invocouEscusa recusouAlternativa :=
+  fun he => h he.2
+
+theorem sem_escusa_sem_excecao
+    {invocouEscusa recusouAlternativa : Prop}
+    (h : ¬ invocouEscusa) :
+    ¬ ExcecaoIncisoVIII invocouEscusa recusouAlternativa :=
+  fun he => h he.1
+
 end Constituicao.Titulo2
