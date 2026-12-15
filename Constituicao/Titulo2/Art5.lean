@@ -151,4 +151,27 @@ theorem manifestacao_identificada_permitida
     ManifestacaoPermitida m :=
   h
 
+
+/-- Art. 5º, V: "é assegurado o direito de resposta, proporcional
+    ao agravo, além da indenização por dano material, moral ou à
+    imagem". Os danos nomeados são três; a proporcionalidade é a
+    vagueza do texto, registrada como parâmetro — medir agravo e
+    resposta na mesma régua é decisão de quem aplica. -/
+inductive DanoIndenizavel where
+  | material
+  | moral
+  | imagem
+deriving DecidableEq, Repr
+
+def danosIndenizaveis : List DanoIndenizavel :=
+  [.material, .moral, .imagem]
+
+theorem tres_danos : danosIndenizaveis.length = 3 := rfl
+
+structure DireitoDeResposta where
+  proporcional : Nat → Nat → Prop
+  respostaProporcional :
+    ∀ agravo resposta, proporcional agravo resposta →
+      proporcional agravo resposta
+
 end Constituicao.Titulo2
