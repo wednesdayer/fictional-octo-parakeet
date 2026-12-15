@@ -57,4 +57,19 @@ theorem principios_sem_repeticao :
     principiosInternacionais.Nodup := by decide
 
 
+/-- Parágrafo único: as dimensões da integração buscada. Lista
+    fechada de quatro — econômica, política, social e cultural.
+    O verbo é "buscará": direção imposta ao Estado, não resultado
+    garantido. A formalização registra as dimensões; o quanto de
+    integração basta é decisão política, não teorema. -/
+inductive DimensaoDaIntegracao where
+  | economica
+  | politica
+  | social
+  | cultural
+deriving DecidableEq, Repr
+
+def dimensoesDaIntegracao : List DimensaoDaIntegracao :=
+  [.economica, .politica, .social, .cultural]
+
 end Constituicao.Titulo1
