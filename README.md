@@ -26,7 +26,7 @@ antes de cada push: commit que não compila não conta como progresso.
 - [x] Art. 1º — fundamentos da República
 - [x] Art. 2º — os três Poderes
 - [x] Art. 3º — objetivos fundamentais
-- [ ] Art. 4º — princípios das relações internacionais
+- [x] Art. 4º — princípios das relações internacionais (Título I fechado)
 - [ ] Art. 5º — direitos e garantias fundamentais (o arco longo)
 - [ ] … artigo a artigo até o art. 250, depois o ADCT
 
