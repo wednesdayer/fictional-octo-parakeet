@@ -72,4 +72,22 @@ deriving DecidableEq, Repr
 def dimensoesDaIntegracao : List DimensaoDaIntegracao :=
   [.economica, .politica, .social, .cultural]
 
+theorem quatro_dimensoes : dimensoesDaIntegracao.length = 4 := rfl
+
+theorem dimensoes_sem_repeticao :
+    dimensoesDaIntegracao.Nodup := by decide
+
+/-- Parágrafo único, a meta: "visando à formação de uma comunidade
+    latino-americana de nações". Um único destino nomeado — os
+    povos são o sujeito da integração, a comunidade de nações é a
+    forma visada. -/
+inductive MetaDaIntegracao where
+  | comunidadeLatinoAmericanaDeNacoes
+deriving DecidableEq, Repr
+
+theorem meta_unica (m : MetaDaIntegracao) :
+    m = .comunidadeLatinoAmericanaDeNacoes := by
+  cases m
+  rfl
+
 end Constituicao.Titulo1
