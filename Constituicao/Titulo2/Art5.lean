@@ -95,4 +95,18 @@ theorem igualdade_incisoI_simetrica
     direitos .mulheres ↔ direitos .homens :=
   h.symm
 
+
+/-- Art. 5º, II: "ninguém será obrigado a fazer ou deixar de fazer
+    alguma coisa senão em virtude de lei". A forma lógica é uma
+    implicação: obrigação válida exige lei que a funde. Sem lei,
+    a contrapositiva é o conteúdo do inciso. -/
+def ObrigacaoFundada (obrigado temLei : Prop) : Prop :=
+  obrigado → temLei
+
+theorem sem_lei_ninguem_obrigado
+    {obrigado temLei : Prop}
+    (h : ObrigacaoFundada obrigado temLei)
+    (semLei : ¬ temLei) : ¬ obrigado :=
+  fun ho => semLei (h ho)
+
 end Constituicao.Titulo2
