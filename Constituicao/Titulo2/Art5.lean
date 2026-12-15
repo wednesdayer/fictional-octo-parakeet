@@ -1,0 +1,36 @@
+import Constituicao.Basic
+
+/-!
+# Título II — Dos Direitos e Garantias Fundamentais
+
+## Capítulo I — Dos Direitos e Deveres Individuais e Coletivos
+
+## Art. 5º
+
+> Todos são iguais perante a lei, sem distinção de qualquer
+> natureza, garantindo-se aos brasileiros e aos estrangeiros
+> residentes no País a inviolabilidade do direito à vida, à
+> liberdade, à igualdade, à segurança e à propriedade, nos termos
+> seguintes:
+
+Fonte: texto compilado oficial do Planalto. Os incisos entram
+dispositivo a dispositivo, cada um com o seu texto na docstring.
+-/
+
+namespace Constituicao.Titulo2
+
+/-- Art. 5º, caput: os direitos cuja inviolabilidade é garantida.
+    Lista fechada de cinco, na ordem do texto. O que cada um cobre
+    é trabalho dos incisos — aqui registra-se o rol do caput. -/
+inductive DireitoInviolavel where
+  | vida
+  | liberdade
+  | igualdade
+  | seguranca
+  | propriedade
+deriving DecidableEq, Repr
+
+def direitosInviolaveis : List DireitoInviolavel :=
+  [.vida, .liberdade, .igualdade, .seguranca, .propriedade]
+
+end Constituicao.Titulo2
