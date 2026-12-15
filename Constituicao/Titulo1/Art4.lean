@@ -51,5 +51,10 @@ def principiosInternacionais : List PrincipioInternacional :=
    .solucaoPacificaDosConflitos, .repudioAoTerrorismoEAoRacismo,
    .cooperacaoEntreOsPovos, .concessaoDeAsiloPolitico]
 
+theorem dez_principios : principiosInternacionais.length = 10 := rfl
+
+theorem principios_sem_repeticao :
+    principiosInternacionais.Nodup := by decide
+
 
 end Constituicao.Titulo1
