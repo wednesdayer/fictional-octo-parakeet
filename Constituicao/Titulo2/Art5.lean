@@ -129,4 +129,26 @@ theorem tres_tratamentos_vedados :
 theorem tratamentos_vedados_sem_repeticao :
     tratamentosVedados.Nodup := by decide
 
+
+/-- Art. 5º, IV: "é livre a manifestação do pensamento, sendo
+    vedado o anonimato". Liberdade e limite no mesmo inciso: a
+    manifestação é livre, a forma anônima é que não passa. -/
+structure ManifestacaoDoPensamento where
+  anonima : Bool
+
+def ManifestacaoPermitida (m : ManifestacaoDoPensamento) : Prop :=
+  m.anonima = false
+
+theorem manifestacao_anonima_vedada
+    (m : ManifestacaoDoPensamento) (h : m.anonima = true) :
+    ¬ ManifestacaoPermitida m := by
+  intro hp
+  rw [ManifestacaoPermitida, h] at hp
+  exact Bool.noConfusion hp
+
+theorem manifestacao_identificada_permitida
+    (m : ManifestacaoDoPensamento) (h : m.anonima = false) :
+    ManifestacaoPermitida m :=
+  h
+
 end Constituicao.Titulo2
