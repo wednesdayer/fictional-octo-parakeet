@@ -33,5 +33,9 @@ def objetivos : List ObjetivoFundamental :=
   [.sociedadeLivreJustaESolidaria, .desenvolvimentoNacional,
    .erradicarPobrezaEMarginalizacao, .bemDeTodosSemDiscriminacao]
 
+theorem quatro_objetivos : objetivos.length = 4 := rfl
+
+theorem objetivos_sem_repeticao : objetivos.Nodup := by decide
+
 
 end Constituicao.Titulo1
