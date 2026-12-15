@@ -273,4 +273,33 @@ theorem expressao_sem_licenca
     (h : ∀ a, livre a) (a : AtividadeDeExpressao) : livre a :=
   h a
 
+
+/-- Art. 5º, X: "são invioláveis a intimidade, a vida privada, a
+    honra e a imagem das pessoas, assegurado o direito a
+    indenização pelo dano material ou moral decorrente de sua
+    violação". Quatro bens invioláveis; a indenização cobre dano
+    material ou moral — note que aqui a imagem é bem protegido,
+    não tipo de dano, ao contrário do inciso V. -/
+inductive BemInviolavelIncisoX where
+  | intimidade
+  | vidaPrivada
+  | honra
+  | imagem
+deriving DecidableEq, Repr
+
+def bensInviolaveisIncisoX : List BemInviolavelIncisoX :=
+  [.intimidade, .vidaPrivada, .honra, .imagem]
+
+theorem quatro_bens : bensInviolaveisIncisoX.length = 4 := rfl
+
+theorem bens_sem_repeticao :
+    bensInviolaveisIncisoX.Nodup := by decide
+
+/-- Violação de bem do inciso X gera direito a indenização por
+    dano material ou moral: dois dos três danos do inciso V. -/
+def DanosDoIncisoX : List DanoIndenizavel :=
+  [.material, .moral]
+
+theorem dois_danos_incisoX : DanosDoIncisoX.length = 2 := rfl
+
 end Constituicao.Titulo2
