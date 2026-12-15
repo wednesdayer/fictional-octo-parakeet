@@ -1,0 +1,55 @@
+import Constituicao.Basic
+
+/-!
+# Título I — Dos Princípios Fundamentais
+
+## Art. 4º
+
+> A República Federativa do Brasil rege-se nas suas relações
+> internacionais pelos seguintes princípios:
+>
+> I – independência nacional;
+> II – prevalência dos direitos humanos;
+> III – autodeterminação dos povos;
+> IV – não-intervenção;
+> V – igualdade entre os Estados;
+> VI – defesa da paz;
+> VII – solução pacífica dos conflitos;
+> VIII – repúdio ao terrorismo e ao racismo;
+> IX – cooperação entre os povos para o progresso da humanidade;
+> X – concessão de asilo político.
+>
+> Parágrafo único. A República Federativa do Brasil buscará a
+> integração econômica, política, social e cultural dos povos da
+> América Latina, visando à formação de uma comunidade
+> latino-americana de nações.
+
+Fonte: texto compilado oficial do Planalto.
+-/
+
+namespace Constituicao.Titulo1
+
+/-- Art. 4º, I–X: os princípios das relações internacionais.
+    Lista fechada de dez, na ordem do texto. -/
+inductive PrincipioInternacional where
+  | independenciaNacional
+  | prevalenciaDosDireitosHumanos
+  | autodeterminacaoDosPovos
+  | naoIntervencao
+  | igualdadeEntreEstados
+  | defesaDaPaz
+  | solucaoPacificaDosConflitos
+  | repudioAoTerrorismoEAoRacismo
+  | cooperacaoEntreOsPovos
+  | concessaoDeAsiloPolitico
+deriving DecidableEq, Repr
+
+def principiosInternacionais : List PrincipioInternacional :=
+  [.independenciaNacional, .prevalenciaDosDireitosHumanos,
+   .autodeterminacaoDosPovos, .naoIntervencao,
+   .igualdadeEntreEstados, .defesaDaPaz,
+   .solucaoPacificaDosConflitos, .repudioAoTerrorismoEAoRacismo,
+   .cooperacaoEntreOsPovos, .concessaoDeAsiloPolitico]
+
+
+end Constituicao.Titulo1
