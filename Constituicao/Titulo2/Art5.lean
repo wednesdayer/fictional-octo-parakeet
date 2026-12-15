@@ -200,4 +200,23 @@ theorem quatro_objetos_incisoVI :
 def ProtecaoNaFormaDaLei (formaDaLei : Prop) : Prop :=
   formaDaLei
 
+
+/-- Art. 5º, VII: "é assegurada, nos termos da lei, a prestação
+    de assistência religiosa nas entidades civis e militares de
+    internação coletiva". Dois tipos de entidade, uma condição:
+    os termos da lei. -/
+inductive EntidadeDeInternacao where
+  | civil
+  | militar
+deriving DecidableEq, Repr
+
+def entidadesDeInternacao : List EntidadeDeInternacao :=
+  [.civil, .militar]
+
+theorem duas_entidades : entidadesDeInternacao.length = 2 := rfl
+
+def AssistenciaReligiosaAssegurada
+    (nosTermosDaLei : Prop) : Prop :=
+  nosTermosDaLei
+
 end Constituicao.Titulo2
