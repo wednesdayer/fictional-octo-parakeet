@@ -33,4 +33,25 @@ deriving DecidableEq, Repr
 def direitosInviolaveis : List DireitoInviolavel :=
   [.vida, .liberdade, .igualdade, .seguranca, .propriedade]
 
+
+theorem cinco_direitos : direitosInviolaveis.length = 5 := rfl
+
+theorem direitos_sem_repeticao :
+    direitosInviolaveis.Nodup := by decide
+
+/-- Art. 5º, caput: a quem a inviolabilidade é garantida —
+    brasileiros e estrangeiros residentes no País. O texto não
+    diz "todas as pessoas" aqui; a igualdade da primeira frase é
+    de "todos", a garantia nomeia dois titulares. A assimetria é
+    do texto e fica registrada, não corrigida. -/
+inductive TitularArt5 where
+  | brasileiro
+  | estrangeiroResidente
+deriving DecidableEq, Repr
+
+def titularesArt5 : List TitularArt5 :=
+  [.brasileiro, .estrangeiroResidente]
+
+theorem dois_titulares : titularesArt5.length = 2 := rfl
+
 end Constituicao.Titulo2
