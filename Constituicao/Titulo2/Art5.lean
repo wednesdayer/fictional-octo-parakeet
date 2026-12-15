@@ -54,4 +54,24 @@ def titularesArt5 : List TitularArt5 :=
 
 theorem dois_titulares : titularesArt5.length = 2 := rfl
 
+
+/-- Art. 5º, caput: "todos são iguais perante a lei, sem distinção
+    de qualquer natureza". Modelada como relação de equivalência
+    parametrizada: quais condições contam como iguais é a vagueza
+    do texto, registrada como parâmetro — a estrutura exige só a
+    forma (reflexiva, simétrica, transitiva), não o critério. -/
+structure IgualdadePeranteALei where
+  iguais : Pessoa → Pessoa → Prop
+  reflexiva : ∀ p, iguais p p
+  simetrica : ∀ {p q}, iguais p q → iguais q p
+  transitiva : ∀ {p q r}, iguais p q → iguais q r → iguais p r
+
+theorem igualdade_reflexiva (e : IgualdadePeranteALei) (p : Pessoa) :
+    e.iguais p p :=
+  e.reflexiva p
+
+theorem igualdade_simetrica (e : IgualdadePeranteALei)
+    {p q : Pessoa} (h : e.iguais p q) : e.iguais q p :=
+  e.simetrica h
+
 end Constituicao.Titulo2
