@@ -326,4 +326,50 @@ theorem quatro_excecoes_incisoXI :
 theorem excecoes_incisoXI_sem_repeticao :
     excecoesIncisoXI.Nodup := by decide
 
+
+/-- O ingresso na casa exige consentimento do morador ou uma das
+    exceções do inciso XI; a determinação judicial, sozinha, não
+    basta — o texto a condiciona ao dia. As demais exceções não
+    carregam essa condição: flagrante, desastre e socorro não
+    esperam o amanhecer. -/
+def IngressoPermitidoIncisoXI
+    (consentimento flagranteDelito desastre socorro : Prop)
+    (determinacaoJudicial duranteODia : Prop) : Prop :=
+  consentimento ∨ flagranteDelito ∨ desastre ∨ socorro ∨
+    (determinacaoJudicial ∧ duranteODia)
+
+theorem ingresso_com_consentimento
+    {consentimento flagranteDelito desastre socorro
+     determinacaoJudicial duranteODia : Prop}
+    (h : consentimento) :
+    IngressoPermitidoIncisoXI consentimento flagranteDelito
+      desastre socorro determinacaoJudicial duranteODia :=
+  Or.inl h
+
+theorem ingresso_judicial_durante_o_dia
+    {consentimento flagranteDelito desastre socorro
+     determinacaoJudicial duranteODia : Prop}
+    (hordem : determinacaoJudicial) (hdia : duranteODia) :
+    IngressoPermitidoIncisoXI consentimento flagranteDelito
+      desastre socorro determinacaoJudicial duranteODia :=
+  Or.inr (Or.inr (Or.inr (Or.inr ⟨hordem, hdia⟩)))
+
+theorem determinacao_judicial_fora_do_dia_nao_basta
+    {consentimento flagranteDelito desastre socorro
+     determinacaoJudicial duranteODia : Prop}
+    (hconsentimento : ¬ consentimento)
+    (hflagrante : ¬ flagranteDelito)
+    (hdesastre : ¬ desastre)
+    (hsocorro : ¬ socorro)
+    (hnoite : ¬ duranteODia) :
+    ¬ IngressoPermitidoIncisoXI consentimento flagranteDelito
+      desastre socorro determinacaoJudicial duranteODia := by
+  intro hp
+  rcases hp with h | h | h | h | h
+  · exact hconsentimento h
+  · exact hflagrante h
+  · exact hdesastre h
+  · exact hsocorro h
+  · exact hnoite h.2
+
 end Constituicao.Titulo2
