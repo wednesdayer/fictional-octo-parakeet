@@ -545,4 +545,45 @@ theorem fora_do_tempo_de_paz_o_inciso_nao_garante
     ¬ LocomocaoLivreIncisoXV tempoDePaz nosTermosDaLei :=
   fun hl => h hl.1
 
+
+/-- Art. 5º, XVI: "todos podem reunir-se pacificamente, sem
+    armas, em locais abertos ao público, independentemente de
+    autorização, desde que não frustrem outra reunião
+    anteriormente convocada para o mesmo local, sendo apenas
+    exigido prévio aviso à autoridade competente". Cinco
+    condições escritas — e autorização não é uma delas: o
+    "independentemente" e o "apenas" do texto fazem esse
+    trabalho. -/
+def ReuniaoPermitidaIncisoXVI
+    (pacifica semArmas localAbertoAoPublico
+     naoFrustraOutraAnterior avisoPrevio : Prop) : Prop :=
+  pacifica ∧ semArmas ∧ localAbertoAoPublico ∧
+    naoFrustraOutraAnterior ∧ avisoPrevio
+
+theorem reuniao_independe_de_autorizacao
+    {pacifica semArmas localAbertoAoPublico
+     naoFrustraOutraAnterior avisoPrevio : Prop}
+    (_autorizacao : Prop)
+    (h : ReuniaoPermitidaIncisoXVI pacifica semArmas
+      localAbertoAoPublico naoFrustraOutraAnterior avisoPrevio) :
+    ReuniaoPermitidaIncisoXVI pacifica semArmas
+      localAbertoAoPublico naoFrustraOutraAnterior avisoPrevio :=
+  h
+
+theorem sem_aviso_previo_sem_reuniao
+    {pacifica semArmas localAbertoAoPublico
+     naoFrustraOutraAnterior avisoPrevio : Prop}
+    (h : ¬ avisoPrevio) :
+    ¬ ReuniaoPermitidaIncisoXVI pacifica semArmas
+      localAbertoAoPublico naoFrustraOutraAnterior avisoPrevio :=
+  fun hr => h hr.2.2.2.2
+
+theorem reuniao_armada_fora_do_inciso
+    {pacifica semArmas localAbertoAoPublico
+     naoFrustraOutraAnterior avisoPrevio : Prop}
+    (h : ¬ semArmas) :
+    ¬ ReuniaoPermitidaIncisoXVI pacifica semArmas
+      localAbertoAoPublico naoFrustraOutraAnterior avisoPrevio :=
+  fun hr => h hr.2.1
+
 end Constituicao.Titulo2
