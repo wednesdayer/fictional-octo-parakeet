@@ -509,4 +509,40 @@ theorem sigilo_resguardado_quando_necessario
       necessarioAoExercicioProfissional :=
   h
 
+
+/-- Art. 5º, XV: "é livre a locomoção no território nacional em
+    tempo de paz, podendo qualquer pessoa, nos termos da lei,
+    nele entrar, permanecer ou dele sair com seus bens". Três
+    movimentos nomeados — entrar, permanecer, sair, com os bens —
+    e duas condições escritas: tempo de paz e os termos da lei. -/
+inductive MovimentoIncisoXV where
+  | entrar
+  | permanecer
+  | sair
+deriving DecidableEq, Repr
+
+def movimentosIncisoXV : List MovimentoIncisoXV :=
+  [.entrar, .permanecer, .sair]
+
+theorem tres_movimentos : movimentosIncisoXV.length = 3 := rfl
+
+theorem movimentos_sem_repeticao :
+    movimentosIncisoXV.Nodup := by decide
+
+def LocomocaoLivreIncisoXV
+    (tempoDePaz nosTermosDaLei : Prop) : Prop :=
+  tempoDePaz ∧ nosTermosDaLei
+
+theorem locomocao_em_paz_nos_termos_da_lei
+    {tempoDePaz nosTermosDaLei : Prop}
+    (hpaz : tempoDePaz) (hlei : nosTermosDaLei) :
+    LocomocaoLivreIncisoXV tempoDePaz nosTermosDaLei :=
+  ⟨hpaz, hlei⟩
+
+theorem fora_do_tempo_de_paz_o_inciso_nao_garante
+    {tempoDePaz nosTermosDaLei : Prop}
+    (h : ¬ tempoDePaz) :
+    ¬ LocomocaoLivreIncisoXV tempoDePaz nosTermosDaLei :=
+  fun hl => h hl.1
+
 end Constituicao.Titulo2
