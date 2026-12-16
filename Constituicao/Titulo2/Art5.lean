@@ -617,4 +617,48 @@ theorem fins_ilicitos_fora_do_inciso
       caraterParamilitar :=
   fun ha => h ha.1
 
+
+/-- Art. 5º, XVIII: "a criação de associações e, na forma da
+    lei, a de cooperativas independem de autorização, sendo
+    vedada a interferência estatal em seu funcionamento". O
+    "na forma da lei" qualifica as cooperativas, não as
+    associações — a assimetria gramatical do texto vira a
+    diferença entre os dois casos do modelo. E, criadas,
+    interferência estatal no funcionamento é vedada. -/
+inductive CriacaoIncisoXVIII where
+  | associacao
+  | cooperativa
+deriving DecidableEq, Repr
+
+def criacoesIncisoXVIII : List CriacaoIncisoXVIII :=
+  [.associacao, .cooperativa]
+
+theorem duas_criacoes : criacoesIncisoXVIII.length = 2 := rfl
+
+def CriacaoPermitidaIncisoXVIII
+    (c : CriacaoIncisoXVIII) (naFormaDaLei : Prop) : Prop :=
+  match c with
+  | .associacao => True
+  | .cooperativa => naFormaDaLei
+
+theorem associacao_independe_de_autorizacao
+    (naFormaDaLei : Prop) :
+    CriacaoPermitidaIncisoXVIII .associacao naFormaDaLei :=
+  trivial
+
+theorem cooperativa_na_forma_da_lei
+    {naFormaDaLei : Prop} (h : naFormaDaLei) :
+    CriacaoPermitidaIncisoXVIII .cooperativa naFormaDaLei :=
+  h
+
+/-- Vedada a interferência estatal no funcionamento: a vedação
+    não carrega condição escrita no inciso. -/
+def InterferenciaEstatalVedada (interferencia : Prop) : Prop :=
+  ¬ interferencia
+
+theorem interferencia_estatal_nao_passa
+    {interferencia : Prop} (h : interferencia) :
+    ¬ InterferenciaEstatalVedada interferencia :=
+  fun hv => hv h
+
 end Constituicao.Titulo2
