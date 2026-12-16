@@ -1,7 +1,7 @@
 import Constituicao.Basic
 
 /-!
-# Título I — Dos Princípios Fundamentais
+# Título I: Dos Princípios Fundamentais
 
 ## Art. 2º
 
@@ -21,7 +21,7 @@ theorem tres_poderes : poderes.length = 3 := rfl
 
 /-- Nenhum Poder se repete: são três coisas distintas, não um Poder
     com três nomes. A independência do texto começa aqui, na
-    distinção — o que ela significa além disso é trabalho dos
+    distinção. O que ela significa além disso é trabalho dos
     artigos que distribuem as competências. -/
 theorem poderes_sem_repeticao : poderes.Nodup := by decide
 
@@ -36,7 +36,7 @@ theorem judiciario_nao_e_legislativo :
 
 /-- "Independentes e harmônicos entre si": a harmonia é relação
     entre distintos. Um Poder em harmonia consigo mesmo não é o
-    que o texto enuncia — a relação só vale entre Poderes
+    que o texto enuncia. A relação só vale entre Poderes
     diferentes. O conteúdo positivo da harmonia (freios,
     contrapesos, competências) fica para os artigos seguintes;
     aqui registra-se a forma. -/

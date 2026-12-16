@@ -1,7 +1,7 @@
 import Constituicao.Basic
 
 /-!
-# Título I — Dos Princípios Fundamentais
+# Título I: Dos Princípios Fundamentais
 
 ## Art. 4º
 
@@ -58,7 +58,7 @@ theorem principios_sem_repeticao :
 
 
 /-- Parágrafo único: as dimensões da integração buscada. Lista
-    fechada de quatro — econômica, política, social e cultural.
+    fechada de quatro: econômica, política, social e cultural.
     O verbo é "buscará": direção imposta ao Estado, não resultado
     garantido. A formalização registra as dimensões; o quanto de
     integração basta é decisão política, não teorema. -/
@@ -78,7 +78,7 @@ theorem dimensoes_sem_repeticao :
     dimensoesDaIntegracao.Nodup := by decide
 
 /-- Parágrafo único, a meta: "visando à formação de uma comunidade
-    latino-americana de nações". Um único destino nomeado — os
+    latino-americana de nações". Um único destino nomeado. Os
     povos são o sujeito da integração, a comunidade de nações é a
     forma visada. -/
 inductive MetaDaIntegracao where

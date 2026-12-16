@@ -1,7 +1,7 @@
 import Constituicao.Basic
 
 /-!
-# Título I — Dos Princípios Fundamentais
+# Título I: Dos Princípios Fundamentais
 
 ## Art. 3º
 
@@ -20,7 +20,7 @@ Fonte: texto compilado oficial do Planalto.
 namespace Constituicao.Titulo1
 
 /-- Art. 3º, I–IV: os objetivos fundamentais. Lista fechada de
-    quatro — diferente do inciso IV, que é aberto por dentro. -/
+    quatro, diferente do inciso IV, que é aberto por dentro. -/
 inductive ObjetivoFundamental where
   | sociedadeLivreJustaESolidaria
   | desenvolvimentoNacional
@@ -37,7 +37,7 @@ theorem quatro_objetivos : objetivos.length = 4 := rfl
 
 theorem objetivos_sem_repeticao : objetivos.Nodup := by decide
 
-/-- Art. 3º, IV: os fundamentos de discriminação nomeados — e a
+/-- Art. 3º, IV: os fundamentos de discriminação nomeados e a
     cláusula aberta. `quaisquerOutrasFormas` não é um sexto item
     disfarçado: é o texto admitindo que a lista não fecha. Modelar
     sem esse construtor fingiria uma precisão que o artigo recusa. -/

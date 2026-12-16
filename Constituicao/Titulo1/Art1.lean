@@ -1,7 +1,7 @@
 import Constituicao.Basic
 
 /-!
-# Título I — Dos Princípios Fundamentais
+# Título I: Dos Princípios Fundamentais
 
 ## Art. 1º
 
@@ -23,7 +23,7 @@ Fonte: texto compilado oficial do Planalto.
 
 namespace Constituicao.Titulo1
 
-/-- Art. 1º, I–V: os fundamentos da República. Lista fechada — o texto
+/-- Art. 1º, I–V: os fundamentos da República. Lista fechada: o texto
     enumera cinco, e a formalização não inventa um sexto. -/
 inductive Fundamento where
   | soberania
@@ -44,7 +44,7 @@ theorem cinco_fundamentos : fundamentos.length = 5 := rfl
 theorem fundamentos_sem_repeticao : fundamentos.Nodup := by decide
 
 /-- Art. 1º, caput: os entes cuja união indissolúvel forma a República.
-    A União não aparece aqui — ela é o resultado da união, não um dos
+    A União não aparece aqui. Ela é o resultado da união, não um dos
     unidos. Essa assimetria é do texto, não nossa. -/
 def entesFormadores : List EnteFederativo :=
   [.estado, .municipio, .distritoFederal]

@@ -1,9 +1,9 @@
 import Constituicao.Basic
 
 /-!
-# Título II — Dos Direitos e Garantias Fundamentais
+# Título II: Dos Direitos e Garantias Fundamentais
 
-## Capítulo I — Dos Direitos e Deveres Individuais e Coletivos
+## Capítulo I: Dos Direitos e Deveres Individuais e Coletivos
 
 ## Art. 5º
 
@@ -21,7 +21,7 @@ namespace Constituicao.Titulo2
 
 /-- Art. 5º, caput: os direitos cuja inviolabilidade é garantida.
     Lista fechada de cinco, na ordem do texto. O que cada um cobre
-    é trabalho dos incisos — aqui registra-se o rol do caput. -/
+    é trabalho dos incisos. Aqui registra-se o rol do caput. -/
 inductive DireitoInviolavel where
   | vida
   | liberdade
@@ -39,7 +39,7 @@ theorem cinco_direitos : direitosInviolaveis.length = 5 := rfl
 theorem direitos_sem_repeticao :
     direitosInviolaveis.Nodup := by decide
 
-/-- Art. 5º, caput: a quem a inviolabilidade é garantida —
+/-- Art. 5º, caput: a quem a inviolabilidade é garantida:
     brasileiros e estrangeiros residentes no País. O texto não
     diz "todas as pessoas" aqui; a igualdade da primeira frase é
     de "todos", a garantia nomeia dois titulares. A assimetria é
@@ -58,7 +58,7 @@ theorem dois_titulares : titularesArt5.length = 2 := rfl
 /-- Art. 5º, caput: "todos são iguais perante a lei, sem distinção
     de qualquer natureza". Modelada como relação de equivalência
     parametrizada: quais condições contam como iguais é a vagueza
-    do texto, registrada como parâmetro — a estrutura exige só a
+    do texto, registrada como parâmetro. A estrutura exige só a
     forma (reflexiva, simétrica, transitiva), não o critério. -/
 structure IgualdadePeranteALei where
   iguais : Pessoa → Pessoa → Prop
@@ -78,7 +78,7 @@ theorem igualdade_simetrica (e : IgualdadePeranteALei)
 /-- Art. 5º, I: "homens e mulheres são iguais em direitos e
     obrigações, nos termos desta Constituição". A igualdade é
     entre os dois grupos nomeados, e o conteúdo (quais direitos,
-    quais obrigações) vem dos demais dispositivos — por isso o
+    quais obrigações) vem dos demais dispositivos. Por isso o
     parâmetro, não uma lista inventada aqui. -/
 inductive GrupoIncisoI where
   | homens
@@ -112,7 +112,7 @@ theorem sem_lei_ninguem_obrigado
 
 /-- Art. 5º, III: "ninguém será submetido a tortura nem a
     tratamento desumano ou degradante". Três condutas vedadas,
-    sem exceção escrita no inciso — a lista é o rol do texto, e
+    sem exceção escrita no inciso. A lista é o rol do texto, e
     a vedação não carrega condição. -/
 inductive TratamentoVedado where
   | tortura
@@ -155,7 +155,7 @@ theorem manifestacao_identificada_permitida
 /-- Art. 5º, V: "é assegurado o direito de resposta, proporcional
     ao agravo, além da indenização por dano material, moral ou à
     imagem". Os danos nomeados são três; a proporcionalidade é a
-    vagueza do texto, registrada como parâmetro — medir agravo e
+    vagueza do texto, registrada como parâmetro: medir agravo e
     resposta na mesma régua é decisão de quem aplica. -/
 inductive DanoIndenizavel where
   | material
@@ -225,8 +225,8 @@ def AssistenciaReligiosaAssegurada
     salvo se as invocar para eximir-se de obrigação legal a todos
     imposta e recusar-se a cumprir prestação alternativa, fixada
     em lei". A exceção exige as duas coisas juntas: invocar a
-    escusa E recusar a prestação alternativa. Uma só não basta —
-    é o conteúdo lógico do "e" do texto. -/
+    escusa E recusar a prestação alternativa. Uma só não basta.
+    É o conteúdo lógico do "e" do texto. -/
 inductive MotivoIncisoVIII where
   | crencaReligiosa
   | conviccaoFilosofica
@@ -253,7 +253,7 @@ theorem sem_escusa_sem_excecao
 /-- Art. 5º, IX: "é livre a expressão da atividade intelectual,
     artística, científica e de comunicação, independentemente de
     censura ou licença". Quatro atividades; a liberdade não
-    depende de autorização prévia — censura e licença não são
+    depende de autorização prévia. Censura e licença não são
     condições, são exatamente o que o inciso dispensa. -/
 inductive AtividadeDeExpressao where
   | intelectual
@@ -278,7 +278,7 @@ theorem expressao_sem_licenca
     honra e a imagem das pessoas, assegurado o direito a
     indenização pelo dano material ou moral decorrente de sua
     violação". Quatro bens invioláveis; a indenização cobre dano
-    material ou moral — note que aqui a imagem é bem protegido,
+    material ou moral. Note que aqui a imagem é bem protegido,
     não tipo de dano, ao contrário do inciso V. -/
 inductive BemInviolavelIncisoX where
   | intimidade
@@ -307,7 +307,7 @@ theorem dois_danos_incisoX : DanosDoIncisoX.length = 2 := rfl
     nela podendo penetrar sem consentimento do morador, salvo em
     caso de flagrante delito ou desastre, ou para prestar socorro,
     ou, durante o dia, por determinação judicial". O consentimento
-    é a via ordinária; as exceções são quatro e fechadas — e a
+    é a via ordinária; as exceções são quatro e fechadas, e a
     última carrega condição própria, o dia, modelada a seguir. -/
 inductive ExcecaoIncisoXI where
   | flagranteDelito
@@ -329,7 +329,7 @@ theorem excecoes_incisoXI_sem_repeticao :
 
 /-- O ingresso na casa exige consentimento do morador ou uma das
     exceções do inciso XI; a determinação judicial, sozinha, não
-    basta — o texto a condiciona ao dia. As demais exceções não
+    basta. O texto a condiciona ao dia. As demais exceções não
     carregam essa condição: flagrante, desastre e socorro não
     esperam o amanhecer. -/
 def IngressoPermitidoIncisoXI
@@ -378,7 +378,7 @@ theorem determinacao_judicial_fora_do_dia_nao_basta
     telefônicas, salvo, no último caso, por ordem judicial, nas
     hipóteses e na forma que a lei estabelecer para fins de
     investigação criminal ou instrução processual penal".
-    Quatro sigilos; a exceção é só do último — o "no último caso"
+    Quatro sigilos; a exceção é só do último: o "no último caso"
     do texto é a assimetria que este passo registra. -/
 inductive SigiloIncisoXII where
   | correspondencia
@@ -416,7 +416,7 @@ theorem dados_sem_excecao :
 /-- A quebra do sigilo telefônico exige três coisas juntas: ordem
     judicial, as hipóteses e a forma que a lei estabelecer, e uma
     das duas finalidades penais nomeadas. Quais hipóteses e qual
-    forma são da lei ordinária — parâmetro, não precisão fingida. -/
+    forma são da lei ordinária, registradas como parâmetro, sem precisão fingida. -/
 def QuebraDeSigiloTelefonico
     (ordemJudicial hipotesesEFormaDaLei : Prop)
     (investigacaoCriminal instrucaoProcessualPenal : Prop) : Prop :=
@@ -450,7 +450,7 @@ theorem sem_finalidade_penal_sem_quebra
     ofício ou profissão, atendidas as qualificações profissionais
     que a lei estabelecer". Três atividades nomeadas e uma
     condição: as qualificações que a lei estabelecer. Quais são
-    elas, para cada profissão, é da lei ordinária — o parâmetro
+    elas, para cada profissão, é da lei ordinária. O parâmetro
     marca o lugar da vagueza sem preenchê-la. -/
 inductive AtividadeProfissional where
   | trabalho
@@ -485,8 +485,8 @@ theorem sem_qualificacao_exigida_sem_exercicio
     resguardado o sigilo da fonte, quando necessário ao exercício
     profissional". Duas garantias, regimes distintos: o acesso é
     assegurado a todos, sem condição escrita; o sigilo da fonte
-    é resguardado quando necessário ao exercício profissional —
-    a condição é do texto e fica no modelo. -/
+    é resguardado quando necessário ao exercício profissional.
+    A condição é do texto e fica no modelo. -/
 inductive GarantiaIncisoXIV where
   | acessoAInformacao
   | sigiloDaFonte
@@ -513,7 +513,7 @@ theorem sigilo_resguardado_quando_necessario
 /-- Art. 5º, XV: "é livre a locomoção no território nacional em
     tempo de paz, podendo qualquer pessoa, nos termos da lei,
     nele entrar, permanecer ou dele sair com seus bens". Três
-    movimentos nomeados — entrar, permanecer, sair, com os bens —
+    movimentos nomeados (entrar, permanecer, sair, com os bens),
     e duas condições escritas: tempo de paz e os termos da lei. -/
 inductive MovimentoIncisoXV where
   | entrar
@@ -551,7 +551,7 @@ theorem fora_do_tempo_de_paz_o_inciso_nao_garante
     autorização, desde que não frustrem outra reunião
     anteriormente convocada para o mesmo local, sendo apenas
     exigido prévio aviso à autoridade competente". Cinco
-    condições escritas — e autorização não é uma delas: o
+    condições escritas, e autorização não é uma delas: o
     "independentemente" e o "apenas" do texto fazem esse
     trabalho. -/
 def ReuniaoPermitidaIncisoXVI
@@ -622,7 +622,7 @@ theorem fins_ilicitos_fora_do_inciso
     lei, a de cooperativas independem de autorização, sendo
     vedada a interferência estatal em seu funcionamento". O
     "na forma da lei" qualifica as cooperativas, não as
-    associações — a assimetria gramatical do texto vira a
+    associações. A assimetria gramatical do texto vira a
     diferença entre os dois casos do modelo. E, criadas,
     interferência estatal no funcionamento é vedada. -/
 inductive CriacaoIncisoXVIII where
