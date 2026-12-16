@@ -412,4 +412,37 @@ theorem dados_sem_excecao :
     ¬ AdmiteExcecaoIncisoXII .dados := by
   simp [AdmiteExcecaoIncisoXII]
 
+
+/-- A quebra do sigilo telefônico exige três coisas juntas: ordem
+    judicial, as hipóteses e a forma que a lei estabelecer, e uma
+    das duas finalidades penais nomeadas. Quais hipóteses e qual
+    forma são da lei ordinária — parâmetro, não precisão fingida. -/
+def QuebraDeSigiloTelefonico
+    (ordemJudicial hipotesesEFormaDaLei : Prop)
+    (investigacaoCriminal instrucaoProcessualPenal : Prop) : Prop :=
+  ordemJudicial ∧ hipotesesEFormaDaLei ∧
+    (investigacaoCriminal ∨ instrucaoProcessualPenal)
+
+theorem sem_ordem_judicial_sem_quebra
+    {ordemJudicial hipotesesEFormaDaLei
+     investigacaoCriminal instrucaoProcessualPenal : Prop}
+    (h : ¬ ordemJudicial) :
+    ¬ QuebraDeSigiloTelefonico ordemJudicial
+      hipotesesEFormaDaLei investigacaoCriminal
+      instrucaoProcessualPenal :=
+  fun hq => h hq.1
+
+theorem sem_finalidade_penal_sem_quebra
+    {ordemJudicial hipotesesEFormaDaLei
+     investigacaoCriminal instrucaoProcessualPenal : Prop}
+    (hinvestigacao : ¬ investigacaoCriminal)
+    (hinstrucao : ¬ instrucaoProcessualPenal) :
+    ¬ QuebraDeSigiloTelefonico ordemJudicial
+      hipotesesEFormaDaLei investigacaoCriminal
+      instrucaoProcessualPenal := by
+  intro hq
+  rcases hq.2.2 with h | h
+  · exact hinvestigacao h
+  · exact hinstrucao h
+
 end Constituicao.Titulo2
