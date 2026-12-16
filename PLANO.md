@@ -1,4 +1,4 @@
-# Constituição em Lean — plano
+# Constituição em Lean: plano
 
 Motivação: a Constituição como artefato formal verificável.
 
@@ -18,11 +18,11 @@ commit que atualiza o snapshot e os dispositivos afetados. A Constituição
 muda; o repo registra a mudança como diff. Isso já é metade da graça.
 
 Escopo total: 250 artigos do corpo + ADCT (artigos transitórios, que
-expiram — formalizar expiração é um problema interessante por si só).
+expiram. Formalizar expiração é um problema interessante por si só).
 
 ## As duas camadas
 
-### Camada 1 — cobertura (gerada)
+### Camada 1: cobertura (gerada)
 
 Parser (Python) lê o HTML do Planalto e produz `corpus/constituicao.json`:
 título → capítulo → seção → artigo → parágrafo → inciso → alínea,
@@ -31,7 +31,7 @@ com o texto original em docstring e metadados como definição.
 
 Isso garante: nenhum artigo esquecido e texto fiel à fonte.
 
-### Camada 2 — semântica (à mão)
+### Camada 2: semântica (à mão)
 
 Onde o projeto vira interessante de verdade. Ontologia mínima:
 
@@ -46,26 +46,26 @@ Cada artigo formalizado vira campo de uma estrutura `OrdemConstitucional`
 (hipóteses explícitas), não um monte de `axiom` soltos. Motivo: axioma
 não se audita; estrutura permite provar teoremas condicionais e até
 exibir um modelo trivial pra checar consistência. A Constituição é um
-sistema de axiomas — mas a gente trata ela como interface, não como fé.
+sistema de axiomas, mas a gente trata ela como interface, não como fé.
 
 Teoremas-alvo (os divertidos):
 
 1. Art. 2º: os três Poderes são dois a dois distintos (trivial, mas é o batismo).
 2. Art. 5º, caput: igualdade perante a lei como relação de equivalência
    sobre pessoas nas mesmas condições.
-3. Art. 60, §4º: cláusulas pétreas como invariante — modelar emenda como
+3. Art. 60, §4º: cláusulas pétreas como invariante. Modelar emenda como
    transição de estado e provar que nenhuma sequência de emendas válidas
    abole forma federativa, voto direto/secreto/universal/periódico,
    separação de Poderes ou direitos individuais. **Esse é o teorema do repo.**
 4. Art. 5º, XXXVI: direito adquirido, ato jurídico perfeito e coisa
-   julgada como não-retroatividade — lei nova não alcança fato consumado.
+   julgada como não-retroatividade: lei nova não alcança fato consumado.
 5. Competências (arts. 21–24): provar que competência privativa da União
    e competência comum não se contradizem; achar onde o texto é ambíguo
    (o Lean vai apontar cada ambiguidade como um `sorry` envergonhado).
 
 Regra de honestidade: onde o texto é vago ("dignidade", "função social"),
 a formalização registra a vagueza como parâmetro/opaco, não finge precisão.
-`sorry` só com comentário explicando o que falta — e `sorry` conta como
+`sorry` só com comentário explicando o que falta, e `sorry` conta como
 dívida visível no README.
 
 ## Estrutura do repo
@@ -142,7 +142,7 @@ Pequeno, compila, diz algo verdadeiro. É esse o tamanho de cada passo.
 1. **Scaffold**: `lean-toolchain`, `lakefile.toml`,
    `Constituicao/Basic.lean` com a ontologia mínima, README com a fila.
 2. **Título I**: arts. 1º–4º na camada 2 direto. São curtos
-   e fundacionais — definem o vocabulário de tudo o resto.
+   e fundacionais. Definem o vocabulário de tudo o resto.
 3. **Parser + corpus**: camada 1 gerada a partir do texto oficial,
    incorporada artigo a artigo conforme a fila avança.
 4. **Art. 5º** (o arco longo): caput semântico primeiro, incisos depois.
@@ -155,5 +155,5 @@ Pequeno, compila, diz algo verdadeiro. É esse o tamanho de cada passo.
 - Formalizar direito não é interpretar direito. O repo modela uma
   leitura; divergência jurisprudencial vira issue, não erro de compilação.
 - A camada 1 sozinha é só um espelho do texto. O valor está na camada 2
-  e nos teoremas. Se o trabalho virar só espelho, o projeto apodrece —
-  alternar cobertura e semântica conforme a fila pede.
+  e nos teoremas. Se o trabalho virar só espelho, o projeto apodrece.
+  Por isso a fila alterna cobertura e semântica.
