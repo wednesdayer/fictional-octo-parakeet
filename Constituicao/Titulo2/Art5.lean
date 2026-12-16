@@ -302,4 +302,28 @@ def DanosDoIncisoX : List DanoIndenizavel :=
 
 theorem dois_danos_incisoX : DanosDoIncisoX.length = 2 := rfl
 
+
+/-- Art. 5º, XI: "a casa é asilo inviolável do indivíduo, ninguém
+    nela podendo penetrar sem consentimento do morador, salvo em
+    caso de flagrante delito ou desastre, ou para prestar socorro,
+    ou, durante o dia, por determinação judicial". O consentimento
+    é a via ordinária; as exceções são quatro e fechadas — e a
+    última carrega condição própria, o dia, modelada a seguir. -/
+inductive ExcecaoIncisoXI where
+  | flagranteDelito
+  | desastre
+  | prestarSocorro
+  | determinacaoJudicial
+deriving DecidableEq, Repr
+
+def excecoesIncisoXI : List ExcecaoIncisoXI :=
+  [.flagranteDelito, .desastre, .prestarSocorro,
+   .determinacaoJudicial]
+
+theorem quatro_excecoes_incisoXI :
+    excecoesIncisoXI.length = 4 := rfl
+
+theorem excecoes_incisoXI_sem_repeticao :
+    excecoesIncisoXI.Nodup := by decide
+
 end Constituicao.Titulo2
