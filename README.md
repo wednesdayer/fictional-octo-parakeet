@@ -1,13 +1,7 @@
 # fictional-octo-parakeet
 
-Duas coisas moram aqui:
-
-- [`AOAP.md`](AOAP.md) — o ensaio: o artefato é a fonte da verdade,
-  código é subproduto.
-- A formalização da **Constituição da República Federativa do Brasil
-  de 1988 em Lean 4**, dispositivo a dispositivo. Se o artefato é a fonte
-  da verdade, a Constituição é *o* artefato — isto é a tese do ensaio
-  virando código verificável.
+Formalização da **Constituição da República Federativa do Brasil
+de 1988 em Lean 4**, dispositivo a dispositivo.
 
 O plano completo está em [`PLANO.md`](PLANO.md).
 
