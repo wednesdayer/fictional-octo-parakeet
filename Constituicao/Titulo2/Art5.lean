@@ -445,4 +445,39 @@ theorem sem_finalidade_penal_sem_quebra
   · exact hinvestigacao h
   · exact hinstrucao h
 
+
+/-- Art. 5º, XIII: "é livre o exercício de qualquer trabalho,
+    ofício ou profissão, atendidas as qualificações profissionais
+    que a lei estabelecer". Três atividades nomeadas e uma
+    condição: as qualificações que a lei estabelecer. Quais são
+    elas, para cada profissão, é da lei ordinária — o parâmetro
+    marca o lugar da vagueza sem preenchê-la. -/
+inductive AtividadeProfissional where
+  | trabalho
+  | oficio
+  | profissao
+deriving DecidableEq, Repr
+
+def atividadesProfissionais : List AtividadeProfissional :=
+  [.trabalho, .oficio, .profissao]
+
+theorem tres_atividades_profissionais :
+    atividadesProfissionais.length = 3 := rfl
+
+def ExercicioPermitidoIncisoXIII
+    (qualificacoesAtendidas : Prop) : Prop :=
+  qualificacoesAtendidas
+
+theorem exercicio_atendidas_as_qualificacoes
+    {qualificacoesAtendidas : Prop}
+    (h : qualificacoesAtendidas) :
+    ExercicioPermitidoIncisoXIII qualificacoesAtendidas :=
+  h
+
+theorem sem_qualificacao_exigida_sem_exercicio
+    {qualificacoesAtendidas : Prop}
+    (h : ¬ qualificacoesAtendidas) :
+    ¬ ExercicioPermitidoIncisoXIII qualificacoesAtendidas :=
+  h
+
 end Constituicao.Titulo2
