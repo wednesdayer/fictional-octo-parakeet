@@ -480,4 +480,33 @@ theorem sem_qualificacao_exigida_sem_exercicio
     ¬ ExercicioPermitidoIncisoXIII qualificacoesAtendidas :=
   h
 
+
+/-- Art. 5º, XIV: "é assegurado a todos o acesso à informação e
+    resguardado o sigilo da fonte, quando necessário ao exercício
+    profissional". Duas garantias, regimes distintos: o acesso é
+    assegurado a todos, sem condição escrita; o sigilo da fonte
+    é resguardado quando necessário ao exercício profissional —
+    a condição é do texto e fica no modelo. -/
+inductive GarantiaIncisoXIV where
+  | acessoAInformacao
+  | sigiloDaFonte
+deriving DecidableEq, Repr
+
+def garantiasIncisoXIV : List GarantiaIncisoXIV :=
+  [.acessoAInformacao, .sigiloDaFonte]
+
+theorem duas_garantias_incisoXIV :
+    garantiasIncisoXIV.length = 2 := rfl
+
+def SigiloDaFonteResguardado
+    (necessarioAoExercicioProfissional : Prop) : Prop :=
+  necessarioAoExercicioProfissional
+
+theorem sigilo_resguardado_quando_necessario
+    {necessarioAoExercicioProfissional : Prop}
+    (h : necessarioAoExercicioProfissional) :
+    SigiloDaFonteResguardado
+      necessarioAoExercicioProfissional :=
+  h
+
 end Constituicao.Titulo2
