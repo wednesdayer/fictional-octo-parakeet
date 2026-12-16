@@ -586,4 +586,35 @@ theorem reuniao_armada_fora_do_inciso
       localAbertoAoPublico naoFrustraOutraAnterior avisoPrevio :=
   fun hr => h hr.2.1
 
+
+/-- Art. 5º, XVII: "é plena a liberdade de associação para fins
+    lícitos, vedada a de caráter paramilitar". A liberdade é
+    plena dentro de um limite duplo: fins lícitos e nada de
+    caráter paramilitar. O que conta como fim lícito é vagueza
+    do texto, registrada como parâmetro. -/
+def AssociacaoPermitidaIncisoXVII
+    (finsLicitos caraterParamilitar : Prop) : Prop :=
+  finsLicitos ∧ ¬ caraterParamilitar
+
+theorem liberdade_plena_para_fins_licitos
+    {finsLicitos caraterParamilitar : Prop}
+    (hfins : finsLicitos) (hnaoParamilitar : ¬ caraterParamilitar) :
+    AssociacaoPermitidaIncisoXVII finsLicitos
+      caraterParamilitar :=
+  ⟨hfins, hnaoParamilitar⟩
+
+theorem associacao_paramilitar_vedada
+    {finsLicitos caraterParamilitar : Prop}
+    (h : caraterParamilitar) :
+    ¬ AssociacaoPermitidaIncisoXVII finsLicitos
+      caraterParamilitar :=
+  fun ha => ha.2 h
+
+theorem fins_ilicitos_fora_do_inciso
+    {finsLicitos caraterParamilitar : Prop}
+    (h : ¬ finsLicitos) :
+    ¬ AssociacaoPermitidaIncisoXVII finsLicitos
+      caraterParamilitar :=
+  fun ha => h ha.1
+
 end Constituicao.Titulo2
