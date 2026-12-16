@@ -1,8 +1,6 @@
 # Constituição em Lean — plano
 
 Motivação: a Constituição como artefato formal verificável.
-O `AOAP.md` fica: é o manifesto. Isto aqui é a prova de conceito dele —
-o artefato (a norma) como fonte da verdade, o resto como consequência.
 
 ## A ideia em uma frase
 
@@ -74,7 +72,6 @@ dívida visível no README.
 
 ```
 fictional-octo-parakeet/
-├── AOAP.md                  # o ensaio, intacto
 ├── README.md                # o que é isto, progresso, como rodar
 ├── PLANO.md                 # este plano
 ├── lean-toolchain
