@@ -372,4 +372,44 @@ theorem determinacao_judicial_fora_do_dia_nao_basta
   · exact hsocorro h
   · exact hnoite h.2
 
+
+/-- Art. 5º, XII: "é inviolável o sigilo da correspondência e das
+    comunicações telegráficas, de dados e das comunicações
+    telefônicas, salvo, no último caso, por ordem judicial, nas
+    hipóteses e na forma que a lei estabelecer para fins de
+    investigação criminal ou instrução processual penal".
+    Quatro sigilos; a exceção é só do último — o "no último caso"
+    do texto é a assimetria que este passo registra. -/
+inductive SigiloIncisoXII where
+  | correspondencia
+  | comunicacoesTelegraficas
+  | dados
+  | comunicacoesTelefonicas
+deriving DecidableEq, Repr
+
+def sigilosIncisoXII : List SigiloIncisoXII :=
+  [.correspondencia, .comunicacoesTelegraficas, .dados,
+   .comunicacoesTelefonicas]
+
+theorem quatro_sigilos : sigilosIncisoXII.length = 4 := rfl
+
+theorem sigilos_sem_repeticao :
+    sigilosIncisoXII.Nodup := by decide
+
+/-- Só o sigilo telefônico admite a exceção judicial do inciso;
+    os outros três não têm "salvo" escrito. -/
+def AdmiteExcecaoIncisoXII (s : SigiloIncisoXII) : Prop :=
+  s = .comunicacoesTelefonicas
+
+theorem telefonica_admite_excecao :
+    AdmiteExcecaoIncisoXII .comunicacoesTelefonicas := rfl
+
+theorem correspondencia_sem_excecao :
+    ¬ AdmiteExcecaoIncisoXII .correspondencia := by
+  simp [AdmiteExcecaoIncisoXII]
+
+theorem dados_sem_excecao :
+    ¬ AdmiteExcecaoIncisoXII .dados := by
+  simp [AdmiteExcecaoIncisoXII]
+
 end Constituicao.Titulo2
