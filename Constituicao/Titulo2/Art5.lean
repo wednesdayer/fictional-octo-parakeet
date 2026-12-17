@@ -682,4 +682,36 @@ theorem duas_medidas_compulsorias :
 theorem medidas_compulsorias_sem_repeticao :
     medidasCompulsoriasIncisoXIX.Nodup := by decide
 
+
+/-- A decisão judicial é exigência das duas medidas do inciso XIX.
+    O trânsito em julgado entra só na dissolução, porque o texto
+    diz "no primeiro caso". Suspensão com decisão judicial passa
+    sem trânsito. Dissolução sem trânsito fica fora. -/
+def MedidaPermitidaIncisoXIX (m : MedidaCompulsoriaIncisoXIX)
+    (decisaoJudicial transitoEmJulgado : Prop) : Prop :=
+  match m with
+  | .dissolucao => decisaoJudicial ∧ transitoEmJulgado
+  | .suspensaoDasAtividades => decisaoJudicial
+
+theorem dissolucao_exige_transito_em_julgado
+    {decisaoJudicial transitoEmJulgado : Prop}
+    (h : MedidaPermitidaIncisoXIX .dissolucao decisaoJudicial
+      transitoEmJulgado) :
+    transitoEmJulgado :=
+  h.2
+
+theorem suspensao_exige_decisao_judicial
+    {decisaoJudicial transitoEmJulgado : Prop}
+    (h : MedidaPermitidaIncisoXIX .suspensaoDasAtividades
+      decisaoJudicial transitoEmJulgado) :
+    decisaoJudicial :=
+  h
+
+theorem sem_decisao_judicial_sem_medida
+    {decisaoJudicial transitoEmJulgado : Prop}
+    (h : ¬ decisaoJudicial) (m : MedidaCompulsoriaIncisoXIX) :
+    ¬ MedidaPermitidaIncisoXIX m decisaoJudicial
+      transitoEmJulgado := by
+  cases m <;> simp [MedidaPermitidaIncisoXIX, h]
+
 end Constituicao.Titulo2
