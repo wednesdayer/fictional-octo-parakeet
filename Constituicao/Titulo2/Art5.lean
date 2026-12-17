@@ -777,4 +777,22 @@ theorem sem_autorizacao_expressa_sem_legitimidade
     ¬ LegitimidadeIncisoXXI autorizacaoExpressa :=
   h
 
+
+/-- Art. 5º, XXII: "é garantido o direito de propriedade". O inciso
+    é curto e sem condição escrita. A propriedade já aparece no
+    rol de direitos invioláveis do caput. Aqui a garantia ganha
+    nome próprio, para os incisos seguintes falarem dela. -/
+theorem propriedade_entre_os_inviolaveis :
+    DireitoInviolavel.propriedade ∈ direitosInviolaveis := by
+  decide
+
+def DireitoDePropriedadeGarantido
+    (direitoDePropriedade : Prop) : Prop :=
+  direitoDePropriedade
+
+theorem garantia_de_propriedade_sem_condicao_escrita
+    {direitoDePropriedade : Prop} (h : direitoDePropriedade) :
+    DireitoDePropriedadeGarantido direitoDePropriedade :=
+  h
+
 end Constituicao.Titulo2
