@@ -1049,4 +1049,46 @@ theorem protecao_inclui_atividade_desportiva
     ProtecaoAsseguradaIncisoXXVIII nosTermosDaLei :=
   h
 
+
+/-- Art. 5º, XXVIII, b: "o direito de fiscalização do
+    aproveitamento econômico das obras que criarem ou de que
+    participarem aos criadores, aos intérpretes e às respectivas
+    representações sindicais e associativas". Três titulares
+    nomeados. O direito alcança a obra criada e também a obra de
+    que a pessoa participou, sempre nos termos da lei do caput. -/
+inductive TitularFiscalizacaoIncisoXXVIII where
+  | criadores
+  | interpretes
+  | representacoesSindicaisEAssociativas
+deriving DecidableEq, Repr
+
+def titularesFiscalizacaoIncisoXXVIII :
+    List TitularFiscalizacaoIncisoXXVIII :=
+  [.criadores, .interpretes,
+   .representacoesSindicaisEAssociativas]
+
+theorem tres_titulares_da_fiscalizacao :
+    titularesFiscalizacaoIncisoXXVIII.length = 3 := rfl
+
+def FiscalizacaoIncisoXXVIII
+    (nosTermosDaLei criaram participaram : Prop) : Prop :=
+  nosTermosDaLei ∧ (criaram ∨ participaram)
+
+theorem fiscalizacao_de_quem_participou
+    {nosTermosDaLei criaram participaram : Prop}
+    (hlei : nosTermosDaLei) (hparticiparam : participaram) :
+    FiscalizacaoIncisoXXVIII nosTermosDaLei criaram
+      participaram :=
+  ⟨hlei, Or.inr hparticiparam⟩
+
+theorem sem_criacao_nem_participacao_sem_fiscalizacao
+    {nosTermosDaLei criaram participaram : Prop}
+    (hcriaram : ¬ criaram) (hparticiparam : ¬ participaram) :
+    ¬ FiscalizacaoIncisoXXVIII nosTermosDaLei criaram
+      participaram := by
+  intro hf
+  rcases hf.2 with h | h
+  · exact hcriaram h
+  · exact hparticiparam h
+
 end Constituicao.Titulo2
