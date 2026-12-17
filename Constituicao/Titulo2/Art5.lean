@@ -795,4 +795,30 @@ theorem garantia_de_propriedade_sem_condicao_escrita
     DireitoDePropriedadeGarantido direitoDePropriedade :=
   h
 
+
+/-- Art. 5º, XXIII: "a propriedade atenderá a sua função social".
+    O que conta como função social o texto não define. A vagueza
+    fica como parâmetro, para a lei e o caso concreto preencherem.
+    Garantia do inciso XXII e função social deste inciso andam
+    juntas no modelo, como andam juntas no texto. -/
+def PropriedadeConformeIncisoXXIII (funcaoSocial : Prop) : Prop :=
+  funcaoSocial
+
+theorem propriedade_que_atende_a_funcao_social
+    {funcaoSocial : Prop} (h : funcaoSocial) :
+    PropriedadeConformeIncisoXXIII funcaoSocial :=
+  h
+
+theorem sem_funcao_social_fora_do_inciso
+    {funcaoSocial : Prop} (h : ¬ funcaoSocial) :
+    ¬ PropriedadeConformeIncisoXXIII funcaoSocial :=
+  h
+
+theorem garantia_e_funcao_social
+    {direitoDePropriedade funcaoSocial : Prop}
+    (hdireito : direitoDePropriedade) (hfuncao : funcaoSocial) :
+    DireitoDePropriedadeGarantido direitoDePropriedade ∧
+      PropriedadeConformeIncisoXXIII funcaoSocial :=
+  ⟨hdireito, hfuncao⟩
+
 end Constituicao.Titulo2
