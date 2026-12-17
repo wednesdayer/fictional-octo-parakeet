@@ -900,4 +900,26 @@ theorem sem_perigo_iminente_sem_uso
       autoridadeCompetente :=
   fun hu => h hu.1
 
+
+/-- No inciso XXV a indenização vem depois do uso e só se houver
+    dano. O contraste com o inciso XXIV é do texto: lá a
+    indenização é prévia, aqui é ulterior. Sem dano, o inciso
+    não assegura indenização nenhuma. -/
+def IndenizacaoIncisoXXV
+    (dano indenizacaoUlterior : Prop) : Prop :=
+  dano → indenizacaoUlterior
+
+theorem com_dano_indenizacao_ulterior
+    {dano indenizacaoUlterior : Prop}
+    (h : IndenizacaoIncisoXXV dano indenizacaoUlterior)
+    (hdano : dano) :
+    indenizacaoUlterior :=
+  h hdano
+
+theorem sem_dano_o_inciso_nao_exige_indenizacao
+    {dano indenizacaoUlterior : Prop}
+    (h : ¬ dano) :
+    IndenizacaoIncisoXXV dano indenizacaoUlterior :=
+  fun hdano => absurd hdano h
+
 end Constituicao.Titulo2
