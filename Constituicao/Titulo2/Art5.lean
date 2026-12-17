@@ -998,4 +998,26 @@ theorem tres_usos_da_obra :
 theorem usos_da_obra_sem_repeticao :
     usosDeObraIncisoXXVII.Nodup := by decide
 
+
+/-- O direito do inciso XXVII passa aos herdeiros, mas com relógio.
+    O tempo é o que a lei fixar, então o prazo entra como número
+    dado de fora. Dentro do prazo o direito transmitido vale.
+    Passado o prazo, o modelo registra o fim sem inventar o
+    número de anos. -/
+def DireitoTransmitidoIncisoXXVII
+    (tempoFixadoEmLei anosDecorridos : Nat) : Prop :=
+  anosDecorridos ≤ tempoFixadoEmLei
+
+theorem transmissao_vale_dentro_do_tempo_da_lei
+    (tempoFixadoEmLei : Nat) :
+    DireitoTransmitidoIncisoXXVII tempoFixadoEmLei
+      tempoFixadoEmLei :=
+  Nat.le_refl tempoFixadoEmLei
+
+theorem transmissao_acaba_depois_do_tempo_da_lei
+    (tempoFixadoEmLei : Nat) :
+    ¬ DireitoTransmitidoIncisoXXVII tempoFixadoEmLei
+      (tempoFixadoEmLei + 1) :=
+  Nat.not_succ_le_self tempoFixadoEmLei
+
 end Constituicao.Titulo2
