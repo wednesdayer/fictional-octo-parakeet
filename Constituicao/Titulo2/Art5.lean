@@ -746,4 +746,35 @@ theorem ninguem_compelido_a_permanecer_associado
     ¬ compelido .permanecerAssociado :=
   h .permanecerAssociado
 
+
+/-- Art. 5º, XXI: "as entidades associativas, quando expressamente
+    autorizadas, têm legitimidade para representar seus filiados
+    judicial ou extrajudicialmente". Duas vias de representação e
+    uma condição, a autorização expressa. Autorização tácita o
+    texto não menciona, então o modelo pede a expressa. -/
+inductive ViaRepresentacaoIncisoXXI where
+  | judicial
+  | extrajudicial
+deriving DecidableEq, Repr
+
+def viasRepresentacaoIncisoXXI :
+    List ViaRepresentacaoIncisoXXI :=
+  [.judicial, .extrajudicial]
+
+theorem duas_vias_de_representacao :
+    viasRepresentacaoIncisoXXI.length = 2 := rfl
+
+def LegitimidadeIncisoXXI (autorizacaoExpressa : Prop) : Prop :=
+  autorizacaoExpressa
+
+theorem legitimidade_com_autorizacao_expressa
+    {autorizacaoExpressa : Prop} (h : autorizacaoExpressa) :
+    LegitimidadeIncisoXXI autorizacaoExpressa :=
+  h
+
+theorem sem_autorizacao_expressa_sem_legitimidade
+    {autorizacaoExpressa : Prop} (h : ¬ autorizacaoExpressa) :
+    ¬ LegitimidadeIncisoXXI autorizacaoExpressa :=
+  h
+
 end Constituicao.Titulo2
