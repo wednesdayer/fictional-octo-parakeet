@@ -875,4 +875,29 @@ theorem fora_da_ressalva_indenizacao_e_previa
   · exact absurd hr hressalva
   · exact hi.2.1
 
+
+/-- Art. 5º, XXV: "no caso de iminente perigo público, a autoridade
+    competente poderá usar de propriedade particular, assegurada
+    ao proprietário indenização ulterior, se houver dano". O uso
+    pede duas coisas juntas, o perigo iminente e a autoridade
+    competente. Perigo comum ou autoridade qualquer ficam fora. -/
+def UsoPermitidoIncisoXXV
+    (iminentePerigoPublico autoridadeCompetente : Prop) : Prop :=
+  iminentePerigoPublico ∧ autoridadeCompetente
+
+theorem uso_em_perigo_iminente_pela_autoridade_competente
+    {iminentePerigoPublico autoridadeCompetente : Prop}
+    (hperigo : iminentePerigoPublico)
+    (hautoridade : autoridadeCompetente) :
+    UsoPermitidoIncisoXXV iminentePerigoPublico
+      autoridadeCompetente :=
+  ⟨hperigo, hautoridade⟩
+
+theorem sem_perigo_iminente_sem_uso
+    {iminentePerigoPublico autoridadeCompetente : Prop}
+    (h : ¬ iminentePerigoPublico) :
+    ¬ UsoPermitidoIncisoXXV iminentePerigoPublico
+      autoridadeCompetente :=
+  fun hu => h hu.1
+
 end Constituicao.Titulo2
