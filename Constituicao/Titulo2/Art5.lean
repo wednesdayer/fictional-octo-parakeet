@@ -922,4 +922,29 @@ theorem sem_dano_o_inciso_nao_exige_indenizacao
     IndenizacaoIncisoXXV dano indenizacaoUlterior :=
   fun hdano => absurd hdano h
 
+
+/-- Art. 5º, XXVI: "a pequena propriedade rural, assim definida em
+    lei, desde que trabalhada pela família, não será objeto de
+    penhora para pagamento de débitos decorrentes de sua
+    atividade produtiva, dispondo a lei sobre os meios de
+    financiar o seu desenvolvimento". Duas condições definem a
+    propriedade protegida. O tamanho do "pequena" é da lei. -/
+def PequenaPropriedadeRuralIncisoXXVI
+    (definidaEmLei trabalhadaPelaFamilia : Prop) : Prop :=
+  definidaEmLei ∧ trabalhadaPelaFamilia
+
+theorem pequena_propriedade_trabalhada_pela_familia
+    {definidaEmLei trabalhadaPelaFamilia : Prop}
+    (hlei : definidaEmLei) (hfamilia : trabalhadaPelaFamilia) :
+    PequenaPropriedadeRuralIncisoXXVI definidaEmLei
+      trabalhadaPelaFamilia :=
+  ⟨hlei, hfamilia⟩
+
+theorem sem_trabalho_da_familia_sem_protecao_do_inciso
+    {definidaEmLei trabalhadaPelaFamilia : Prop}
+    (h : ¬ trabalhadaPelaFamilia) :
+    ¬ PequenaPropriedadeRuralIncisoXXVI definidaEmLei
+      trabalhadaPelaFamilia :=
+  fun hp => h hp.2
+
 end Constituicao.Titulo2
