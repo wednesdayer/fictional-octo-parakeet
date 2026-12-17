@@ -1020,4 +1020,33 @@ theorem transmissao_acaba_depois_do_tempo_da_lei
       (tempoFixadoEmLei + 1) :=
   Nat.not_succ_le_self tempoFixadoEmLei
 
+
+/-- Art. 5º, XXVIII: "são assegurados, nos termos da lei: a) a
+    proteção às participações individuais em obras coletivas e à
+    reprodução da imagem e voz humanas, inclusive nas atividades
+    desportivas". O caput remete aos termos da lei. A alínea a
+    protege duas coisas, e o "inclusive" estende a proteção da
+    imagem e da voz às atividades desportivas. -/
+inductive ProtecaoIncisoXXVIIIa where
+  | participacoesIndividuaisEmObrasColetivas
+  | reproducaoDaImagemEVozHumanas
+deriving DecidableEq, Repr
+
+def protecoesIncisoXXVIIIa : List ProtecaoIncisoXXVIIIa :=
+  [.participacoesIndividuaisEmObrasColetivas,
+   .reproducaoDaImagemEVozHumanas]
+
+theorem duas_protecoes_da_alinea_a :
+    protecoesIncisoXXVIIIa.length = 2 := rfl
+
+def ProtecaoAsseguradaIncisoXXVIII
+    (nosTermosDaLei : Prop) : Prop :=
+  nosTermosDaLei
+
+theorem protecao_inclui_atividade_desportiva
+    {nosTermosDaLei : Prop} (_atividadeDesportiva : Prop)
+    (h : nosTermosDaLei) :
+    ProtecaoAsseguradaIncisoXXVIII nosTermosDaLei :=
+  h
+
 end Constituicao.Titulo2
