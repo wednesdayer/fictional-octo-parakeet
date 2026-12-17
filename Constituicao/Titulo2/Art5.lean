@@ -821,4 +821,27 @@ theorem garantia_e_funcao_social
       PropriedadeConformeIncisoXXIII funcaoSocial :=
   ⟨hdireito, hfuncao⟩
 
+
+/-- Art. 5º, XXIV: "a lei estabelecerá o procedimento para
+    desapropriação por necessidade ou utilidade pública, ou por
+    interesse social, mediante justa e prévia indenização em
+    dinheiro, ressalvados os casos previstos nesta Constituição".
+    Três motivos nomeados. Necessidade e utilidade levam o
+    "pública" grudado, interesse leva "social". -/
+inductive MotivoDesapropriacaoIncisoXXIV where
+  | necessidadePublica
+  | utilidadePublica
+  | interesseSocial
+deriving DecidableEq, Repr
+
+def motivosDesapropriacaoIncisoXXIV :
+    List MotivoDesapropriacaoIncisoXXIV :=
+  [.necessidadePublica, .utilidadePublica, .interesseSocial]
+
+theorem tres_motivos_de_desapropriacao :
+    motivosDesapropriacaoIncisoXXIV.length = 3 := rfl
+
+theorem motivos_de_desapropriacao_sem_repeticao :
+    motivosDesapropriacaoIncisoXXIV.Nodup := by decide
+
 end Constituicao.Titulo2
