@@ -844,4 +844,35 @@ theorem tres_motivos_de_desapropriacao :
 theorem motivos_de_desapropriacao_sem_repeticao :
     motivosDesapropriacaoIncisoXXIV.Nodup := by decide
 
+
+/-- A desapropriação do inciso XXIV pede procedimento previsto em
+    lei e indenização com três qualidades juntas, justa, prévia e
+    em dinheiro. Os casos ressalvados pela própria Constituição
+    escapam da indenização nesses termos. O procedimento em lei
+    o texto não ressalva. -/
+def DesapropriacaoConformeIncisoXXIV
+    (procedimentoDaLei justa previa emDinheiro
+     casoRessalvado : Prop) : Prop :=
+  procedimentoDaLei ∧
+    (casoRessalvado ∨ (justa ∧ previa ∧ emDinheiro))
+
+theorem sem_procedimento_da_lei_sem_desapropriacao
+    {procedimentoDaLei justa previa emDinheiro
+     casoRessalvado : Prop}
+    (h : ¬ procedimentoDaLei) :
+    ¬ DesapropriacaoConformeIncisoXXIV procedimentoDaLei justa
+      previa emDinheiro casoRessalvado :=
+  fun hd => h hd.1
+
+theorem fora_da_ressalva_indenizacao_e_previa
+    {procedimentoDaLei justa previa emDinheiro
+     casoRessalvado : Prop}
+    (hressalva : ¬ casoRessalvado)
+    (h : DesapropriacaoConformeIncisoXXIV procedimentoDaLei justa
+      previa emDinheiro casoRessalvado) :
+    previa := by
+  rcases h.2 with hr | hi
+  · exact absurd hr hressalva
+  · exact hi.2.1
+
 end Constituicao.Titulo2
