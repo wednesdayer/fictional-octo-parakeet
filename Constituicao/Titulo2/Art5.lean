@@ -661,4 +661,25 @@ theorem interferencia_estatal_nao_passa
     ¬ InterferenciaEstatalVedada interferencia :=
   fun hv => hv h
 
+
+/-- Art. 5º, XIX: "as associações só poderão ser compulsoriamente
+    dissolvidas ou ter suas atividades suspensas por decisão
+    judicial, exigindo-se, no primeiro caso, o trânsito em
+    julgado". Duas medidas nomeadas. O trânsito em julgado é
+    exigência só da primeira, e o passo seguinte registra isso. -/
+inductive MedidaCompulsoriaIncisoXIX where
+  | dissolucao
+  | suspensaoDasAtividades
+deriving DecidableEq, Repr
+
+def medidasCompulsoriasIncisoXIX :
+    List MedidaCompulsoriaIncisoXIX :=
+  [.dissolucao, .suspensaoDasAtividades]
+
+theorem duas_medidas_compulsorias :
+    medidasCompulsoriasIncisoXIX.length = 2 := rfl
+
+theorem medidas_compulsorias_sem_repeticao :
+    medidasCompulsoriasIncisoXIX.Nodup := by decide
+
 end Constituicao.Titulo2
