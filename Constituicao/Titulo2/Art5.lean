@@ -977,4 +977,25 @@ theorem financiamento_nos_meios_da_lei
     FinanciamentoIncisoXXVI meiosPrevistosEmLei :=
   h
 
+
+/-- Art. 5º, XXVII: "aos autores pertence o direito exclusivo de
+    utilização, publicação ou reprodução de suas obras,
+    transmissível aos herdeiros pelo tempo que a lei fixar".
+    Três usos nomeados sob o direito exclusivo. A transmissão
+    aos herdeiros tem prazo, e o passo seguinte cuida dele. -/
+inductive UsoDeObraIncisoXXVII where
+  | utilizacao
+  | publicacao
+  | reproducao
+deriving DecidableEq, Repr
+
+def usosDeObraIncisoXXVII : List UsoDeObraIncisoXXVII :=
+  [.utilizacao, .publicacao, .reproducao]
+
+theorem tres_usos_da_obra :
+    usosDeObraIncisoXXVII.length = 3 := rfl
+
+theorem usos_da_obra_sem_repeticao :
+    usosDeObraIncisoXXVII.Nodup := by decide
+
 end Constituicao.Titulo2
