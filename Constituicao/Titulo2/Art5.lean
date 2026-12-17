@@ -714,4 +714,36 @@ theorem sem_decisao_judicial_sem_medida
       transitoEmJulgado := by
   cases m <;> simp [MedidaPermitidaIncisoXIX, h]
 
+
+/-- Art. 5º, XX: "ninguém poderá ser compelido a associar-se ou a
+    permanecer associado". Duas condutas protegidas, entrar e
+    ficar. A vedação cobre as duas sem condição escrita. -/
+inductive CondutaProtegidaIncisoXX where
+  | associarSe
+  | permanecerAssociado
+deriving DecidableEq, Repr
+
+def condutasProtegidasIncisoXX :
+    List CondutaProtegidaIncisoXX :=
+  [.associarSe, .permanecerAssociado]
+
+theorem duas_condutas_protegidas :
+    condutasProtegidasIncisoXX.length = 2 := rfl
+
+def CompulsaoVedadaIncisoXX
+    (compelido : CondutaProtegidaIncisoXX → Prop) : Prop :=
+  ∀ c, ¬ compelido c
+
+theorem ninguem_compelido_a_associar_se
+    {compelido : CondutaProtegidaIncisoXX → Prop}
+    (h : CompulsaoVedadaIncisoXX compelido) :
+    ¬ compelido .associarSe :=
+  h .associarSe
+
+theorem ninguem_compelido_a_permanecer_associado
+    {compelido : CondutaProtegidaIncisoXX → Prop}
+    (h : CompulsaoVedadaIncisoXX compelido) :
+    ¬ compelido .permanecerAssociado :=
+  h .permanecerAssociado
+
 end Constituicao.Titulo2
