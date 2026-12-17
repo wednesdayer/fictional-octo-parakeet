@@ -947,4 +947,34 @@ theorem sem_trabalho_da_familia_sem_protecao_do_inciso
       trabalhadaPelaFamilia :=
   fun hp => h hp.2
 
+
+/-- A proteção do inciso XXVI mira um débito específico, o que
+    decorre da atividade produtiva da propriedade. Débito de
+    outra origem o texto não alcança. A segunda metade do inciso
+    manda a lei dispor sobre os meios de financiar o
+    desenvolvimento. Quais meios são da lei ordinária. -/
+def PenhoraVedadaIncisoXXVI
+    (pequenaPropriedade debitoDaAtividadeProdutiva
+     penhora : Prop) : Prop :=
+  pequenaPropriedade → debitoDaAtividadeProdutiva → ¬ penhora
+
+theorem penhora_vedada_para_debito_da_atividade
+    {pequenaPropriedade debitoDaAtividadeProdutiva
+     penhora : Prop}
+    (h : PenhoraVedadaIncisoXXVI pequenaPropriedade
+      debitoDaAtividadeProdutiva penhora)
+    (hpropriedade : pequenaPropriedade)
+    (hdebito : debitoDaAtividadeProdutiva) :
+    ¬ penhora :=
+  h hpropriedade hdebito
+
+def FinanciamentoIncisoXXVI
+    (meiosPrevistosEmLei : Prop) : Prop :=
+  meiosPrevistosEmLei
+
+theorem financiamento_nos_meios_da_lei
+    {meiosPrevistosEmLei : Prop} (h : meiosPrevistosEmLei) :
+    FinanciamentoIncisoXXVI meiosPrevistosEmLei :=
+  h
+
 end Constituicao.Titulo2
