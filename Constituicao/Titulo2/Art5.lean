@@ -1117,4 +1117,34 @@ theorem quatro_itens_de_protecao :
 theorem protecoes_incisoXXIX_sem_repeticao :
     protecoesIncisoXXIX.Nodup := by decide
 
+
+/-- O privilégio do autor de invento industrial é temporário, com
+    prazo que a lei assegura. E o inciso inteiro aponta uma
+    finalidade, o interesse social junto do desenvolvimento
+    tecnológico e econômico do País. Prazo e finalidade entram
+    como parâmetros, porque o texto não fixa nenhum dos dois. -/
+def PrivilegioIncisoXXIX
+    (tempoAsseguradoEmLei anosDecorridos : Nat) : Prop :=
+  anosDecorridos ≤ tempoAsseguradoEmLei
+
+theorem privilegio_acaba_depois_do_tempo_da_lei
+    (tempoAsseguradoEmLei : Nat) :
+    ¬ PrivilegioIncisoXXIX tempoAsseguradoEmLei
+      (tempoAsseguradoEmLei + 1) :=
+  Nat.not_succ_le_self tempoAsseguradoEmLei
+
+def FinalidadeIncisoXXIX
+    (interesseSocial desenvolvimentoTecnologico
+     desenvolvimentoEconomico : Prop) : Prop :=
+  interesseSocial ∧ desenvolvimentoTecnologico ∧
+    desenvolvimentoEconomico
+
+theorem sem_interesse_social_fora_da_finalidade
+    {interesseSocial desenvolvimentoTecnologico
+     desenvolvimentoEconomico : Prop}
+    (h : ¬ interesseSocial) :
+    ¬ FinalidadeIncisoXXIX interesseSocial
+      desenvolvimentoTecnologico desenvolvimentoEconomico :=
+  fun hf => h hf.1
+
 end Constituicao.Titulo2
