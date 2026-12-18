@@ -1091,4 +1091,30 @@ theorem sem_criacao_nem_participacao_sem_fiscalizacao
   · exact hcriaram h
   · exact hparticiparam h
 
+
+/-- Art. 5º, XXIX: "a lei assegurará aos autores de inventos
+    industriais privilégio temporário para sua utilização, bem
+    como proteção às criações industriais, à propriedade das
+    marcas, aos nomes de empresas e a outros signos distintivos,
+    tendo em vista o interesse social e o desenvolvimento
+    tecnológico e econômico do País". A lista de proteções fecha
+    com "outros signos distintivos". O caso final registra essa
+    abertura em vez de fingir lista fechada. -/
+inductive ProtecaoIncisoXXIX where
+  | criacoesIndustriais
+  | propriedadeDasMarcas
+  | nomesDeEmpresas
+  | outrosSignosDistintivos
+deriving DecidableEq, Repr
+
+def protecoesIncisoXXIX : List ProtecaoIncisoXXIX :=
+  [.criacoesIndustriais, .propriedadeDasMarcas,
+   .nomesDeEmpresas, .outrosSignosDistintivos]
+
+theorem quatro_itens_de_protecao :
+    protecoesIncisoXXIX.length = 4 := rfl
+
+theorem protecoes_incisoXXIX_sem_repeticao :
+    protecoesIncisoXXIX.Nodup := by decide
+
 end Constituicao.Titulo2
