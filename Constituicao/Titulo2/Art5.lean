@@ -1196,4 +1196,26 @@ theorem bem_fora_do_pais_fora_do_ambito
     ¬ AmbitoIncisoXXXI estrangeiro bemSituadoNoPais :=
   fun ha => h ha.2
 
+
+/-- A regra do inciso XXXI tem uma válvula. A lei brasileira regula
+    a sucessão em benefício do cônjuge ou dos filhos brasileiros,
+    salvo quando a lei pessoal do de cujus for mais favorável a
+    eles. O juízo de "mais favorável" é do caso concreto e fica
+    como parâmetro. -/
+def RegraDaLeiBrasileiraIncisoXXXI
+    (leiPessoalMaisFavoravel : Prop) : Prop :=
+  ¬ leiPessoalMaisFavoravel
+
+theorem lei_brasileira_quando_a_pessoal_nao_favorece_mais
+    {leiPessoalMaisFavoravel : Prop}
+    (h : ¬ leiPessoalMaisFavoravel) :
+    RegraDaLeiBrasileiraIncisoXXXI leiPessoalMaisFavoravel :=
+  h
+
+theorem lei_pessoal_mais_favoravel_afasta_a_regra
+    {leiPessoalMaisFavoravel : Prop}
+    (h : leiPessoalMaisFavoravel) :
+    ¬ RegraDaLeiBrasileiraIncisoXXXI leiPessoalMaisFavoravel :=
+  fun hr => hr h
+
 end Constituicao.Titulo2
