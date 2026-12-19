@@ -1241,4 +1241,27 @@ theorem sem_promocao_do_estado_sem_inciso
       naFormaDaLei :=
   fun hd => h hd.1
 
+
+/-- Art. 5º, XXXIII: "todos têm direito a receber dos órgãos
+    públicos informações de seu interesse particular, ou de
+    interesse coletivo ou geral, que serão prestadas no prazo da
+    lei, sob pena de responsabilidade, ressalvadas aquelas cujo
+    sigilo seja imprescindível à segurança da sociedade e do
+    Estado". Três interesses nomeados. O titular é "todos", sem
+    recorte escrito neste inciso. -/
+inductive InteresseIncisoXXXIII where
+  | particular
+  | coletivo
+  | geral
+deriving DecidableEq, Repr
+
+def interessesIncisoXXXIII : List InteresseIncisoXXXIII :=
+  [.particular, .coletivo, .geral]
+
+theorem tres_interesses_nomeados :
+    interessesIncisoXXXIII.length = 3 := rfl
+
+theorem interesses_incisoXXXIII_sem_repeticao :
+    interessesIncisoXXXIII.Nodup := by decide
+
 end Constituicao.Titulo2
