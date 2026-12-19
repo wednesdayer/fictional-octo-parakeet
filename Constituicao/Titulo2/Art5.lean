@@ -1147,4 +1147,25 @@ theorem sem_interesse_social_fora_da_finalidade
       desenvolvimentoTecnologico desenvolvimentoEconomico :=
   fun hf => h hf.1
 
+
+/-- Art. 5º, XXX: "é garantido o direito de herança". Inciso curto,
+    sem condição escrita, vizinho do direito de propriedade do
+    inciso XXII. Quem herda e em que ordem são perguntas dos
+    dispositivos seguintes e da lei ordinária. -/
+def DireitoDeHerancaGarantido (direitoDeHeranca : Prop) : Prop :=
+  direitoDeHeranca
+
+theorem garantia_de_heranca_sem_condicao_escrita
+    {direitoDeHeranca : Prop} (h : direitoDeHeranca) :
+    DireitoDeHerancaGarantido direitoDeHeranca :=
+  h
+
+theorem propriedade_e_heranca_garantidas
+    {direitoDePropriedade direitoDeHeranca : Prop}
+    (hpropriedade : direitoDePropriedade)
+    (hheranca : direitoDeHeranca) :
+    DireitoDePropriedadeGarantido direitoDePropriedade ∧
+      DireitoDeHerancaGarantido direitoDeHeranca :=
+  ⟨hpropriedade, hheranca⟩
+
 end Constituicao.Titulo2
