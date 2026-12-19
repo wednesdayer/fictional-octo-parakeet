@@ -1218,4 +1218,27 @@ theorem lei_pessoal_mais_favoravel_afasta_a_regra
     ¬ RegraDaLeiBrasileiraIncisoXXXI leiPessoalMaisFavoravel :=
   fun hr => hr h
 
+
+/-- Art. 5º, XXXII: "o Estado promoverá, na forma da lei, a defesa
+    do consumidor". O sujeito da frase é o Estado, e a forma é a
+    da lei. O que conta como defesa do consumidor em cada caso
+    fica para a lei ordinária preencher. -/
+def DefesaDoConsumidorIncisoXXXII
+    (promovidaPeloEstado naFormaDaLei : Prop) : Prop :=
+  promovidaPeloEstado ∧ naFormaDaLei
+
+theorem defesa_promovida_pelo_estado_na_forma_da_lei
+    {promovidaPeloEstado naFormaDaLei : Prop}
+    (hestado : promovidaPeloEstado) (hlei : naFormaDaLei) :
+    DefesaDoConsumidorIncisoXXXII promovidaPeloEstado
+      naFormaDaLei :=
+  ⟨hestado, hlei⟩
+
+theorem sem_promocao_do_estado_sem_inciso
+    {promovidaPeloEstado naFormaDaLei : Prop}
+    (h : ¬ promovidaPeloEstado) :
+    ¬ DefesaDoConsumidorIncisoXXXII promovidaPeloEstado
+      naFormaDaLei :=
+  fun hd => h hd.1
+
 end Constituicao.Titulo2
