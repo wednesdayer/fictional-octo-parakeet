@@ -1168,4 +1168,32 @@ theorem propriedade_e_heranca_garantidas
       DireitoDeHerancaGarantido direitoDeHeranca :=
   ⟨hpropriedade, hheranca⟩
 
+
+/-- Art. 5º, XXXI: "a sucessão de bens de estrangeiros situados no
+    País será regulada pela lei brasileira em benefício do cônjuge
+    ou dos filhos brasileiros, sempre que não lhes seja mais
+    favorável a lei pessoal do de cujus". O âmbito pede duas
+    coisas, dono estrangeiro e bem situado no País. Os
+    beneficiários nomeados são o cônjuge e os filhos brasileiros. -/
+inductive BeneficiarioIncisoXXXI where
+  | conjugeBrasileiro
+  | filhosBrasileiros
+deriving DecidableEq, Repr
+
+def beneficiariosIncisoXXXI : List BeneficiarioIncisoXXXI :=
+  [.conjugeBrasileiro, .filhosBrasileiros]
+
+theorem dois_beneficiarios_nomeados :
+    beneficiariosIncisoXXXI.length = 2 := rfl
+
+def AmbitoIncisoXXXI
+    (estrangeiro bemSituadoNoPais : Prop) : Prop :=
+  estrangeiro ∧ bemSituadoNoPais
+
+theorem bem_fora_do_pais_fora_do_ambito
+    {estrangeiro bemSituadoNoPais : Prop}
+    (h : ¬ bemSituadoNoPais) :
+    ¬ AmbitoIncisoXXXI estrangeiro bemSituadoNoPais :=
+  fun ha => h ha.2
+
 end Constituicao.Titulo2
