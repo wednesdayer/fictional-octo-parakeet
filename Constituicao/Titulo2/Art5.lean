@@ -1264,4 +1264,37 @@ theorem tres_interesses_nomeados :
 theorem interesses_incisoXXXIII_sem_repeticao :
     interessesIncisoXXXIII.Nodup := by decide
 
+
+/-- A informação do inciso XXXIII sai no prazo da lei, sob pena de
+    responsabilidade. A ressalva cobre a informação cujo sigilo
+    seja imprescindível à segurança da sociedade e do Estado.
+    Fora da ressalva, ou a informação é prestada no prazo ou a
+    responsabilidade aparece. -/
+def DeverDeInformarIncisoXXXIII
+    (sigiloImprescindivel prestadaNoPrazoDaLei
+     responsabilidade : Prop) : Prop :=
+  sigiloImprescindivel ∨ prestadaNoPrazoDaLei ∨
+    responsabilidade
+
+theorem sem_sigilo_e_sem_prazo_responsabilidade
+    {sigiloImprescindivel prestadaNoPrazoDaLei
+     responsabilidade : Prop}
+    (hsigilo : ¬ sigiloImprescindivel)
+    (hprazo : ¬ prestadaNoPrazoDaLei)
+    (h : DeverDeInformarIncisoXXXIII sigiloImprescindivel
+      prestadaNoPrazoDaLei responsabilidade) :
+    responsabilidade := by
+  rcases h with hs | hp | hr
+  · exact absurd hs hsigilo
+  · exact absurd hp hprazo
+  · exact hr
+
+theorem sigilo_imprescindivel_ressalva_o_dever
+    {sigiloImprescindivel prestadaNoPrazoDaLei
+     responsabilidade : Prop}
+    (h : sigiloImprescindivel) :
+    DeverDeInformarIncisoXXXIII sigiloImprescindivel
+      prestadaNoPrazoDaLei responsabilidade :=
+  Or.inl h
+
 end Constituicao.Titulo2
