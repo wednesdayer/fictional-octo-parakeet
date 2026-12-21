@@ -1330,4 +1330,39 @@ theorem peticao_independe_do_pagamento_de_taxas
       contraAbusoDePoder :=
   h
 
+
+/-- Art. 5º, XXXIV, b: "a obtenção de certidões em repartições
+    públicas, para defesa de direitos e esclarecimento de
+    situações de interesse pessoal". Duas finalidades nomeadas.
+    Vale o caput do inciso, sem pagamento de taxas. -/
+inductive FinalidadeCertidaoIncisoXXXIV where
+  | defesaDeDireitos
+  | esclarecimentoDeSituacaoPessoal
+deriving DecidableEq, Repr
+
+def finalidadesCertidaoIncisoXXXIV :
+    List FinalidadeCertidaoIncisoXXXIV :=
+  [.defesaDeDireitos, .esclarecimentoDeSituacaoPessoal]
+
+theorem duas_finalidades_da_certidao :
+    finalidadesCertidaoIncisoXXXIV.length = 2 := rfl
+
+def CertidaoIncisoXXXIV
+    (reparticaoPublica finalidadeNomeada : Prop) : Prop :=
+  reparticaoPublica ∧ finalidadeNomeada
+
+theorem certidao_independe_do_pagamento_de_taxas
+    {reparticaoPublica finalidadeNomeada : Prop}
+    (_taxaPaga : Prop)
+    (h : CertidaoIncisoXXXIV reparticaoPublica
+      finalidadeNomeada) :
+    CertidaoIncisoXXXIV reparticaoPublica finalidadeNomeada :=
+  h
+
+theorem certidao_fora_de_reparticao_publica_fora_do_inciso
+    {reparticaoPublica finalidadeNomeada : Prop}
+    (h : ¬ reparticaoPublica) :
+    ¬ CertidaoIncisoXXXIV reparticaoPublica finalidadeNomeada :=
+  fun hc => h hc.1
+
 end Constituicao.Titulo2
