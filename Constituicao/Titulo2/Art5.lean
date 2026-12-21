@@ -1297,4 +1297,37 @@ theorem sigilo_imprescindivel_ressalva_o_dever
       prestadaNoPrazoDaLei responsabilidade :=
   Or.inl h
 
+
+/-- Art. 5º, XXXIV: "são a todos assegurados, independentemente do
+    pagamento de taxas: a) o direito de petição aos Poderes
+    Públicos em defesa de direitos ou contra ilegalidade ou abuso
+    de poder". Três frentes para a petição. Taxa paga ou não paga
+    não muda o direito, porque o caput diz "independentemente". -/
+inductive FrentePeticaoIncisoXXXIV where
+  | defesaDeDireitos
+  | contraIlegalidade
+  | contraAbusoDePoder
+deriving DecidableEq, Repr
+
+def frentesPeticaoIncisoXXXIV :
+    List FrentePeticaoIncisoXXXIV :=
+  [.defesaDeDireitos, .contraIlegalidade, .contraAbusoDePoder]
+
+theorem tres_frentes_da_peticao :
+    frentesPeticaoIncisoXXXIV.length = 3 := rfl
+
+def PeticaoIncisoXXXIV
+    (defesaDeDireitos contraIlegalidade
+     contraAbusoDePoder : Prop) : Prop :=
+  defesaDeDireitos ∨ contraIlegalidade ∨ contraAbusoDePoder
+
+theorem peticao_independe_do_pagamento_de_taxas
+    {defesaDeDireitos contraIlegalidade contraAbusoDePoder : Prop}
+    (_taxaPaga : Prop)
+    (h : PeticaoIncisoXXXIV defesaDeDireitos contraIlegalidade
+      contraAbusoDePoder) :
+    PeticaoIncisoXXXIV defesaDeDireitos contraIlegalidade
+      contraAbusoDePoder :=
+  h
+
 end Constituicao.Titulo2
