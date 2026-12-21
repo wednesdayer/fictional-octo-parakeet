@@ -1365,4 +1365,29 @@ theorem certidao_fora_de_reparticao_publica_fora_do_inciso
     ¬ CertidaoIncisoXXXIV reparticaoPublica finalidadeNomeada :=
   fun hc => h hc.1
 
+
+/-- Art. 5º, XXXV: "a lei não excluirá da apreciação do Poder
+    Judiciário lesão ou ameaça a direito". A proteção cobre o
+    dano feito e o dano anunciado. Lei que exclua qualquer um
+    dos dois da apreciação judicial fica fora do inciso. -/
+inductive DanoIncisoXXXV where
+  | lesao
+  | ameaca
+deriving DecidableEq, Repr
+
+def danosIncisoXXXV : List DanoIncisoXXXV :=
+  [.lesao, .ameaca]
+
+theorem lesao_e_ameaca :
+    danosIncisoXXXV.length = 2 := rfl
+
+def ApreciacaoJudicialIncisoXXXV
+    (excluidaPorLei : Prop) : Prop :=
+  ¬ excluidaPorLei
+
+theorem lei_que_exclui_fica_fora_do_inciso
+    {excluidaPorLei : Prop} (h : excluidaPorLei) :
+    ¬ ApreciacaoJudicialIncisoXXXV excluidaPorLei :=
+  fun ha => ha h
+
 end Constituicao.Titulo2
