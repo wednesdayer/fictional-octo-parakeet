@@ -1411,4 +1411,32 @@ theorem tres_situacoes_protegidas :
 theorem situacoes_protegidas_sem_repeticao :
     situacoesProtegidasIncisoXXXVI.Nodup := by decide
 
+
+/-- A lei conforme o inciso XXXVI deixa as três situações intactas.
+    Prejudicar qualquer uma delas já tira a lei do inciso. O que
+    conta como prejudicar em cada caso é pergunta do caso
+    concreto, registrada aqui como parâmetro. -/
+def LeiConformeIncisoXXXVI
+    (prejudicaDireitoAdquirido prejudicaAtoJuridicoPerfeito
+     prejudicaCoisaJulgada : Prop) : Prop :=
+  ¬ prejudicaDireitoAdquirido ∧
+    ¬ prejudicaAtoJuridicoPerfeito ∧
+    ¬ prejudicaCoisaJulgada
+
+theorem lei_conforme_nao_prejudica_direito_adquirido
+    {prejudicaDireitoAdquirido prejudicaAtoJuridicoPerfeito
+     prejudicaCoisaJulgada : Prop}
+    (h : LeiConformeIncisoXXXVI prejudicaDireitoAdquirido
+      prejudicaAtoJuridicoPerfeito prejudicaCoisaJulgada) :
+    ¬ prejudicaDireitoAdquirido :=
+  h.1
+
+theorem lei_que_prejudica_coisa_julgada_fora_do_inciso
+    {prejudicaDireitoAdquirido prejudicaAtoJuridicoPerfeito
+     prejudicaCoisaJulgada : Prop}
+    (h : prejudicaCoisaJulgada) :
+    ¬ LeiConformeIncisoXXXVI prejudicaDireitoAdquirido
+      prejudicaAtoJuridicoPerfeito prejudicaCoisaJulgada :=
+  fun hl => hl.2.2 h
+
 end Constituicao.Titulo2
