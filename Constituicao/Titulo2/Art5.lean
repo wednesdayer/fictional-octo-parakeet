@@ -1390,4 +1390,25 @@ theorem lei_que_exclui_fica_fora_do_inciso
     ¬ ApreciacaoJudicialIncisoXXXV excluidaPorLei :=
   fun ha => ha h
 
+
+/-- Art. 5º, XXXVI: "a lei não prejudicará o direito adquirido, o
+    ato jurídico perfeito e a coisa julgada". Três situações
+    protegidas contra a lei nova. A lista é fechada no texto.
+    O passo seguinte transforma a vedação em regra sobre a lei. -/
+inductive SituacaoProtegidaIncisoXXXVI where
+  | direitoAdquirido
+  | atoJuridicoPerfeito
+  | coisaJulgada
+deriving DecidableEq, Repr
+
+def situacoesProtegidasIncisoXXXVI :
+    List SituacaoProtegidaIncisoXXXVI :=
+  [.direitoAdquirido, .atoJuridicoPerfeito, .coisaJulgada]
+
+theorem tres_situacoes_protegidas :
+    situacoesProtegidasIncisoXXXVI.length = 3 := rfl
+
+theorem situacoes_protegidas_sem_repeticao :
+    situacoesProtegidasIncisoXXXVI.Nodup := by decide
+
 end Constituicao.Titulo2
