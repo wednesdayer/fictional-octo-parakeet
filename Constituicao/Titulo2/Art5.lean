@@ -1439,4 +1439,37 @@ theorem lei_que_prejudica_coisa_julgada_fora_do_inciso
       prejudicaAtoJuridicoPerfeito prejudicaCoisaJulgada :=
   fun hl => hl.2.2 h
 
+
+/-- Art. 5º, XXXVII: "não haverá juízo ou tribunal de exceção".
+    Dois nomes para o órgão vedado, juízo e tribunal. A vedação
+    não carrega condição escrita. Juiz natural é o assunto que
+    os incisos seguintes retomam por outro ângulo. -/
+inductive OrgaoVedadoIncisoXXXVII where
+  | juizoDeExcecao
+  | tribunalDeExcecao
+deriving DecidableEq, Repr
+
+def orgaosVedadosIncisoXXXVII :
+    List OrgaoVedadoIncisoXXXVII :=
+  [.juizoDeExcecao, .tribunalDeExcecao]
+
+theorem dois_nomes_do_orgao_vedado :
+    orgaosVedadosIncisoXXXVII.length = 2 := rfl
+
+def VedacaoIncisoXXXVII
+    (existe : OrgaoVedadoIncisoXXXVII → Prop) : Prop :=
+  ∀ o, ¬ existe o
+
+theorem nenhum_juizo_de_excecao
+    {existe : OrgaoVedadoIncisoXXXVII → Prop}
+    (h : VedacaoIncisoXXXVII existe) :
+    ¬ existe .juizoDeExcecao :=
+  h .juizoDeExcecao
+
+theorem nenhum_tribunal_de_excecao
+    {existe : OrgaoVedadoIncisoXXXVII → Prop}
+    (h : VedacaoIncisoXXXVII existe) :
+    ¬ existe .tribunalDeExcecao :=
+  h .tribunalDeExcecao
+
 end Constituicao.Titulo2
