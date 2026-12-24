@@ -1471,5 +1471,29 @@ theorem nenhum_tribunal_de_excecao
     (h : VedacaoIncisoXXXVII existe) :
     ¬ existe .tribunalDeExcecao :=
   h .tribunalDeExcecao
+/-- Art. 5º, XXXVIII: "é reconhecida a instituição do júri, com a
+    organização que lhe der a lei, assegurados: a) a plenitude de
+    defesa; b) o sigilo das votações; c) a soberania dos
+    veredictos; d) a competência para o julgamento dos crimes
+    dolosos contra a vida". Quatro alíneas nomeadas. A organização
+    fica com a lei. As quatro garantias vêm escritas no inciso. -/
+inductive GarantiaJuriIncisoXXXVIII where
+  | plenitudeDeDefesa
+  | sigiloDasVotacoes
+  | soberaniaDosVeredictos
+  | competenciaCrimesDolososContraAVida
+deriving DecidableEq, Repr
+
+def garantiasJuriIncisoXXXVIII :
+    List GarantiaJuriIncisoXXXVIII :=
+  [.plenitudeDeDefesa, .sigiloDasVotacoes,
+   .soberaniaDosVeredictos,
+   .competenciaCrimesDolososContraAVida]
+
+theorem quatro_garantias_do_juri :
+    garantiasJuriIncisoXXXVIII.length = 4 := rfl
+
+theorem garantias_do_juri_sem_repeticao :
+    garantiasJuriIncisoXXXVIII.Nodup := by decide
 
 end Constituicao.Titulo2
